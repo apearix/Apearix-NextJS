@@ -28,7 +28,7 @@
 
   --font-geist: var(--font-geist-sans);
   --font-jakarta: var(--font-plus-jakarta-sans);
-  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {

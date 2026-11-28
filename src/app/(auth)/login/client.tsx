@@ -133,7 +133,7 @@ export default function AdminLoginClient() {
 
         {/* Left Bottom Info */}
         <div className="relative z-10 text-sm text-gray-500 flex items-center justify-between">
-          <p>© {new Date().getFullYear()} Apearix Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Apearix. All rights reserved.</p>
         </div>
       </section>
 
@@ -256,7 +256,7 @@ export default function AdminLoginClient() {
               type="submit"
               disabled={isLoading}
               className="w-full mt-2 h-11 bg-primary hover:bg-primary-hover active:scale-[0.99] text-white font-medium text-sm rounded-lg transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-70 disabled:pointer-events-none"
-              style={{ transitionTimingFunction: "var(--ease-apple)" }}
+              style={{ transitionTimingFunction: "var(--ease-smooth)" }}
             >
               {isLoading ? (
                 <>

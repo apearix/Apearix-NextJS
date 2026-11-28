@@ -8,7 +8,7 @@ export function Footer() {
                     <Link href="/" className="font-medium text-heading hover:text-primary transition-colors">
                         Apearix
                     </Link>
-                    <span>© {new Date().getFullYear()} Apearix Technologies. All rights reserved.</span>
+                    <span>© {new Date().getFullYear()} Apearix. All rights reserved.</span>
                 </div>
                 <div className="flex items-center gap-4">
                     <Link href="/privacy-policy" className="hover:text-primary transition-colors">

@@ -101,7 +101,7 @@ export default function ForgetPasswordClient() {
                     type="submit"
                     disabled={isLoading}
                     className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2"
-                    style={{ transitionTimingFunction: "var(--ease-apple)" }}
+                    style={{ transitionTimingFunction: "var(--ease-smooth)" }}
                   >
                     {isLoading ? "Sending..." : "Send Reset Link"}
                     {!isLoading && <Send size={18} />}
@@ -151,7 +151,7 @@ export default function ForgetPasswordClient() {
             )}
 
             <p className="mt-8 text-center text-sm text-muted">
-              © {new Date().getFullYear()} Apearix
+              © {new Date().getFullYear()} Apearix. All rights reserved.
             </p>
           </div>
         </div>

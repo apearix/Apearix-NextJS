@@ -87,7 +87,7 @@ export default function BlogIndexClient({
                     alt={featuredArticle.title}
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     preload
-                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-apple"
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-smooth"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent lg:hidden" />
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2">

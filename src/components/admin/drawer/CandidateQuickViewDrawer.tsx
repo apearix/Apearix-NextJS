@@ -245,7 +245,7 @@ export function CandidateQuickViewDrawer({
                     disabled={isUpdatingStatus}
                     onClick={() => handleStatusChange(opt.value)}
                     className={`px-2.5 py-2 rounded-lg text-xs font-semibold text-center border transition-all cursor-pointer ${isActive
-                        ? `${opt.color} ring-2 ring-primary/20 shadow-sm`
+                        ? `${opt.color} shadow-sm`
                         : "bg-white border-border text-body hover:bg-surface"
                       }`}
                   >
