@@ -66,7 +66,7 @@ function ShowcaseSlide({ scene, index, total, scrollYProgress }: ShowcaseSlidePr
           <span>{scene.badge}</span>
         </div>
 
-        <h3 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6 leading-[1.08] tracking-tight">
+        <h3 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
           {scene.title}
         </h3>
 

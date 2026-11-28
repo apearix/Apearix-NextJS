@@ -72,7 +72,7 @@ export function PageHeader({ badge, title, subtitle, breadcrumbs }: PageHeaderPr
         )}
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-heading mb-6 max-w-4xl leading-[1.08] text-balance">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-heading mb-6 max-w-4xl text-balance">
           {title}
         </h1>
 

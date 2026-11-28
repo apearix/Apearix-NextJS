@@ -9,11 +9,11 @@ export default function SiteLayout({
   children: ReactNode;
 }>) {
   return (
-    <>
+    <div className="site-font">
       <Navbar />
       {children}
       <Footer />
       <BackToTop />
-    </>
+    </div>
   );
 }
