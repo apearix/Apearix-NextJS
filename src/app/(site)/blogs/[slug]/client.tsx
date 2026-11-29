@@ -39,9 +39,9 @@ export default function BlogShowClient({
   return (
     <div className="w-full bg-background relative selection:bg-primary-light selection:text-primary">
       {/* ----------------- ARTICLE HEADER / HERO ----------------- */}
-      <header className="pt-10  sm:pt-22  bg-linear-to-b from-surface via-background to-background ">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 2xl:px-0 ">
-          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+      <header className="pt-20 md:pt-25  bg-linear-to-b from-surface via-background to-background mb-4">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 2xl:px-0 space-y-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="px-3 py-1 bg-primary-light border border-border-accent text-primary text-xs font-bold rounded-full">
               {post.category}
             </span>
@@ -55,12 +55,12 @@ export default function BlogShowClient({
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-heading tracking-tight leading-[1.15] text-balance mb-6">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-heading tracking-tight leading-[1.15] text-balance">
             {post.title}
           </h1>
 
           {post.snippet && (
-            <p className="text-base sm:text-xl text-body leading-relaxed max-w-3xl mb-8">
+            <p className="text-base sm:text-xl text-body leading-relaxed max-w-3xl">
               {post.snippet}
             </p>
           )}
@@ -68,7 +68,7 @@ export default function BlogShowClient({
       </header>
 
       {/* ----------------- MAIN CONTENT & SIDEBAR GRID ----------------- */}
-      <div className="container max-w-7xl mx-auto px-4 2xl:px-0  pb-20">
+      <div className="container max-w-7xl mx-auto px-4 2xl:px-0 pb-12 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Right Sidebar: Sticky TOC & CTA */}
           <aside className="lg:col-span-4 hidden lg:block">
@@ -169,7 +169,15 @@ export default function BlogShowClient({
             </div>
 
             <article
-              className="prose prose-slate max-w-none text-body leading-relaxed prose-headings:text-heading prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-24 prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-body prose-p:leading-relaxed prose-a:text-[#6D28F5] prose-a:underline prose-a:font-semibold hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:text-[#6D28F5] prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-strong:text-heading prose-strong:font-semibold"
+              className="prose prose-slate max-w-none text-body leading-relaxed prose-headings:text-heading prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-24 prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-body prose-p:leading-relaxed prose-a:text-[#6D28F5] prose-a:underline prose-a:font-semibold hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:text-[#6D28F5] prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-strong:text-heading prose-strong:font-semibold
+              
+              [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:rounded-xl [&_table]:border [&_table]:border-border [&_table]:my-6 [&_table]:border-collapse
+  [&_thead]:bg-surface-alt [&_thead]:border-b [&_thead]:border-border
+  [&_th]:px-4 [&_th]:py-3.5 [&_th]:text-left [&_th]:text-xs [&_th]:sm:text-sm [&_th]:font-bold [&_th]:text-heading [&_th]:whitespace-nowrap
+  [&_td]:px-4 [&_td]:py-3 [&_td]:text-xs [&_td]:sm:text-sm [&_td]:text-body [&_td]:border-b [&_td]:border-border [&_td]:min-w-35 sm:[&_td]:min-w-0
+  [&_tbody_tr:last-child_td]:border-b-0
+  [&_tbody_tr:hover]:bg-surface-alt/50
+  [&_th:last-child]:text-[#6D28F5] [&_td:last-child]:font-semibold [&_td:last-child]:text-heading [&_td:last-child]:bg-[#6D28F5]/4"
               dangerouslySetInnerHTML={{
                 __html: post.contentHtml || "<p>No content available.</p>",
               }}
@@ -195,7 +203,7 @@ export default function BlogShowClient({
 
       {/* ----------------- RELATED ARTICLES SECTION ----------------- */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 bg-surface border-t border-border">
+        <section className="py-12 sm:py-20 bg-surface border-t border-border">
           <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-8">
               <div>
@@ -210,7 +218,7 @@ export default function BlogShowClient({
                 href="/blogs"
                 className="text-xs sm:text-sm font-semibold text-primary hover:underline flex items-center gap-1"
               >
-                <span>View all articles</span>
+                <span className="whitespace-nowrap">View all</span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
             </div>

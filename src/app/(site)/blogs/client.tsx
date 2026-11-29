@@ -54,7 +54,7 @@ export default function BlogIndexClient({
   return (
     <div className="w-full bg-background selection:bg-primary-light selection:text-primary">
       {/* ----------------- HERO BANNER / FEATURED SPOTLIGHT ----------------- */}
-      <section className="relative py-12 md:pt-25  border-b border-border bg-linear-to-b from-surface via-background to-background overflow-hidden">
+      <section className="relative py-12 pt-20 md:pt-25  border-b border-border bg-linear-to-b from-surface via-background to-background overflow-hidden">
         {/* Subtle decorative mesh glow */}
         <div
           className="absolute -top-32 left-1/2 -translate-x-1/2 w-180 h-90 bg-primary/10 rounded-full blur-[120px] pointer-events-none"
@@ -63,15 +63,15 @@ export default function BlogIndexClient({
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 2xl:px-0  relative z-10">
           {/* Header pill & title */}
-          <div className="max-w-4xl mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-light border border-border-accent text-primary text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="max-w-4xl mb-6 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-light border border-border-accent text-primary text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Engineering Insights</span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading tracking-tight text-balance leading-[1.15]">
               Insights, Systems & Production Engineering
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-body leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-body leading-relaxed max-w-2xl">
               Enterprise blueprints, deep dives into AI workflow orchestration, high-velocity frontend architecture, and cloud infrastructure scale.
             </p>
           </div>
@@ -81,18 +81,18 @@ export default function BlogIndexClient({
             <div className="group relative rounded-2xl bg-surface border border-border hover:border-border-accent transition-all duration-300 hover:shadow-xl hover:shadow-glow overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 {/* Banner Thumbnail Area */}
-                <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-auto min-h-70 overflow-hidden bg-surface-alt">
+                <div className="lg:col-span-7 relative aspect-16/10 sm:aspect-video lg:aspect-auto lg:min-h-100 xl:min-h-110 w-full overflow-hidden bg-surface-alt">
                   <BlogCoverImage
                     src={featuredArticle.coverImage}
                     alt={featuredArticle.title}
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     preload
-                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-smooth"
+                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-smooth"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent lg:hidden" />
-                  <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-                    <span className="px-3 py-1 bg-primary text-white text-xs font-bold rounded-full tracking-wide shadow-sm flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3" /> Featured Deep Dive
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-2">
+                    <span className="px-2.5 py-1 sm:px-3 bg-primary text-white text-[11px] sm:text-xs font-bold rounded-full tracking-wide shadow-sm flex items-center gap-1.5">
+                      <Sparkles className="w-3 h-3 shrink-0" /> Featured Deep Dive
                     </span>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function BlogIndexClient({
       </section>
 
       {/* ----------------- ARTICLES GRID ----------------- */}
-      <section className="py-16 bg-background">
+      <section className="py-8 bg-surface-alt">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 2xl:px-0  space-y-6">
           {filteredArticles.length === 0 ? (
             <div className="text-center py-24 bg-surface rounded-2xl border border-dashed border-border p-8">
@@ -260,7 +260,7 @@ export default function BlogIndexClient({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {filteredArticles.map((article) => (
                 <BlogCard key={article.id} article={article} />
               ))}
