@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import ApearixFlow from '@/components/common/ApearixFlow';
 import { useEffect, useState } from 'react';
@@ -55,7 +55,7 @@ export function Hero() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center rounded-full border border-[#6D28F5]/10 bg-[#f7f4ff] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#6D28F5] mb-5 sm:mb-4 sm:text-sm"
+              className="inline-flex items-center rounded-full border border-[#6D28F5]/10 bg-[#f7f4ff] px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#6D28F5] mb-5 sm:mb-4"
             >
               Software · AI · SaaS · Automation
             </motion.div>
@@ -95,19 +95,20 @@ export function Hero() {
             >
               {/* Primary CTA */}
               <Link
-                href="/contact"
+                href="#WhatWeDo"
                 className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(109,40,245,0.20)] transition-all duration-300 hover:bg-[#5B21E6] hover:shadow-[0_10px_30px_rgba(109,40,245,0.28)] active:scale-[0.98] sm:w-auto"
               >
-                <span>Build with Apearix</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <span>Explore Apearix</span>
+                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
               </Link>
 
               {/* Secondary CTA */}
               <Link
-                href="/work/portfolio"
-                className="inline-flex h-12 w-full items-center justify-center rounded-full border   bg-white px-7 text-sm font-semibold text-heading transition-all duration-300 border-[#D8CCFA] hover:bg-[#FAF9FF] active:scale-[0.98] sm:w-auto"
+                href="/contact"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border   bg-white px-7 text-sm font-semibold text-heading transition-all duration-300 border-[#D8CCFA] hover:bg-[#FAF9FF] active:scale-[0.98] sm:w-auto"
               >
-                Explore Our Work
+                Build with Apearix
+                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </motion.div>
 

@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { TechStack } from "@/components/sections/TechStack";
 import { WhyApearix } from "@/components/sections/WhyApearix";
-import { FAQSection } from "@/components/sections/FAQSection";
+import { ApxFAQSection } from "@/components/sections/ApxFAQSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
@@ -118,7 +118,7 @@ export default function Home() {
       <HowWeWork />
       <ModernTechStack />
       <PerformanceSEO />
-      <FAQSection />
+      <ApxFAQSection />
       <CTASection />
 
       {/* <Metrics /> */}

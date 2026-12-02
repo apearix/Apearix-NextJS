@@ -1,9 +1,7 @@
 import { Metadata } from "next";
-import { Navbar } from "@/components/site/layout/Navbar";
-import { Footer } from "@/components/site/layout/Footer";
-import { PageHeader } from "@/components/site/layout/PageHeader";
 import { CTASection } from "@/components/sections/CTASection";
 import { CheckCircle2, ShieldCheck, Zap, Sparkles, HeartHandshake, Compass } from "lucide-react";
+import { PageHeader } from "@/components/site/layout/PageHeader";
 
 export const metadata: Metadata = {
   title: "About Us | Engineering Philosophy & Software Standards",
@@ -66,14 +64,17 @@ export default function AboutPage() {
       />
       <main>
         <PageHeader
-          badge="Thoughtfully Built Software"
-          title="We build software that moves businesses forward."
-          subtitle="Apearix is a software company focused on creating modern digital products for ambitious businesses. We believe technology should be simple, fast, and reliable."
-          breadcrumbs={[{ label: "Company", href: "/company/about" }, { label: "About", href: "/company/about" }]}
+          badge="About Apearix"
+          title="We Build Technology That Moves Businesses Forward."
+          subtitle="From full-stack SaaS platforms to custom AI agents and browser tools, Apearix designs and ships fast, dependable technology tailored to your business."
+          breadcrumbs={[
+            { label: "Company", href: "/company" },
+            { label: "About", href: "/company/about" },
+          ]}
         />
 
         {/* Philosophy Section */}
-        <section className="py-20 md:py-28 bg-white border-b ">
+        <section className="py-20 md:py-28 bg-white border-b border-border">
           <div className="container max-w-7xl mx-auto px-6">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-[#6D28F5] mb-3 block">Our Philosophy</span>
@@ -83,7 +84,7 @@ export default function AboutPage() {
               <p className="text-base sm:text-lg text-body leading-relaxed">
                 Every product we build is designed to solve real problems, improve everyday workflows, and help businesses grow with confidence.
               </p>
-            </div>border-border
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="p-8 rounded-xl bg-surface border border-border shadow-sm">

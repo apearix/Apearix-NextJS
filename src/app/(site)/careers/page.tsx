@@ -237,23 +237,19 @@ export default async function CareersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCareers) }}
       />
       <main>
-        <PageHeader 
-        badge="Careers at Apearix"
+        <PageHeader
+          badge="Careers at Apearix"
           title="Build Technology That Moves the World Forward."
           subtitle="Join Apearix to build real-world web apps, smart automation tools, and software that actually makes a difference."
+          cta={{ label: "Know more", href: "/about" }}
           breadcrumbs={[
             { label: "Company", href: "/about" },
             { label: "Careers", href: "/careers" },
           ]}
-        />
- 
-
+        /> 
         {/* Dynamic Open Positions Section */}
         <section className="py-14">
-          <div className="container max-w-7xl mx-auto px-6">
-            
-
-            {/* Interactive Filterable Careers Client */}
+          <div className="container max-w-8xl mx-auto px-6">
             <CareersClient initialJobs={jobs} departments={departments} />
           </div>
         </section>

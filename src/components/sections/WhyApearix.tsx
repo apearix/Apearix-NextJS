@@ -11,13 +11,14 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
+import { SectionHeader } from '../site/layout/SectionHeader';
 
 const principles = [
   {
     number: '01',
     title: 'Business First',
     description:
-      'We start with the problem, not the technology. We understand your goals, users, workflows, and requirements before choosing the right solution.',
+      'We start with the problem, not the technology. We understand your goals, users, and workflows before choosing the right solution.',
     icon: Target,
     accent: 'Business',
   },
@@ -57,7 +58,7 @@ const principles = [
     number: '06',
     title: 'Long-Term Partnership',
     description:
-      'From deployment and maintenance to improvements and new features, we stay involved to help your product evolve after launch.',
+      'From deployment and maintenance to improvements and new features, we stay involved to help products evolve after launch.',
     icon: Handshake,
     accent: 'Partnership',
   },
@@ -67,52 +68,23 @@ export function WhyApearix() {
   return (
     <section
       id="why-apearix"
-      className="relative overflow-hidden bg-surface py-10 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-surface-alt py-10 sm:py-16 lg:py-20"
     >
       {/* Ambient background glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-125 w-212.5 -translate-x-1/2 rounded-full bg-[#6D28F5]/5 blur-[150px]" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
 
-        {/* Header Section */}
-        <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#6D28F5]"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Why Apearix</span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-balance text-3xl   text-heading sm:text-4xl md:text-5xl lg:text-6xl"
-          >
-            Built With Purpose.{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#6D28F5] via-[#7B3FE4] to-[#A855F7]">
-              Built to Last.
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 max-w-3xl text-base leading-relaxed text-body sm:text-lg"
-          >
-            We combine business understanding, strong engineering, modern technology, and long-term thinking to build digital products that create real value.
-          </motion.p>
-        </div>
+        <SectionHeader
+          badge="Why Apearix"
+          badgeIcon={Sparkles}
+          title="Built With Purpose."
+          titleHighlight="Built to Last."
+          subtitle="We combine business understanding, strong engineering, modern technology, and long-term thinking to build digital products that create real value."
+        />
 
         {/* Principles Grid (3x2 Layout optimized for client trust & value props) */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((principle, index) => {
             const Icon = principle.icon;
 
@@ -127,7 +99,7 @@ export function WhyApearix() {
                   delay: index * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#C4B5FD] hover:shadow-2xl hover:shadow-[#6D28F5]/10 sm:p-9"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-200 hover:border-[#C4B5FD] hover:shadow-2xl hover:shadow-[#6D28F5]/10 sm:p-9"
               >
                 <span className="absolute right-6 top-6 text-7xl font-bold  text-muted/10 group-hover:text-primary/20 transition-colors">
                   {principle.number}
@@ -135,7 +107,7 @@ export function WhyApearix() {
                 <div>
                   {/* Number & Icon Header */}
                   <div className="flex items-start justify-between mb-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border-accent bg-primary-light text-[#6D28F5] transition-all duration-500 group-hover:bg-[#6D28F5] group-hover:text-white group-hover:shadow-md">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border-accent bg-primary-light text-[#6D28F5] transition-all duration-200 group-hover:bg-[#6D28F5] group-hover:text-white group-hover:shadow-md">
                       <Icon className="h-5 w-5" strokeWidth={1.8} />
                     </div>
                   </div>
@@ -154,14 +126,14 @@ export function WhyApearix() {
                   </p>
                 </div>
 
-                {/* Bottom link indicator */}
+                {/* Bottom link indicator
                 <div className="mt-4 pt-4 border-t border-border flex items-center justify-between text-sm font-semibold text-[#6D28F5]">
                   <span className="text-[#9CA3AF] font-normal">Apearix Standard</span>
                   <div className="inline-flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-1">
                     <span>Explore</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
-                </div>
+                </div> */}
 
                 {/* Bottom Hover Accent Bar */}
                 <div className="absolute bottom-0 left-0 h-1 w-0 bg-linear-to-r from-[#6D28F5] to-[#A855F7] transition-all duration-500 group-hover:w-full" />

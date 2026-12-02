@@ -1,6 +1,6 @@
 import { Metadata } from "next";
-import { PageHeader } from "@/components/site/layout/PageHeader";
-import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { PageHeader } from "@/components/site/layout/PageHeader"; 
+import ApxFAQSection from "@/components/sections/ApxFAQSection";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions (FAQ) | Software Engineering & Pricing",
@@ -30,58 +30,31 @@ export const metadata: Metadata = {
     site: "@apearix",
     creator: "@apearix",
   },
-};
+}; 
 
-const faqs = [
-  {
-    q: "What types of software does Apearix build?",
-    a: "We specialize in custom web applications (SaaS), mobile applications (iOS & Android), browser extensions (Chrome/Edge), and AI-powered workflow automations."
-  },
-  {
-    q: "How long does a typical software development project take?",
-    a: "MVP projects typically take 4 to 8 weeks from discovery to production launch. Larger enterprise SaaS platforms range from 12 to 20 weeks depending on feature scope."
-  },
-  {
-    q: "Who owns the code and intellectual property after launch?",
-    a: "You do. 100% of all source code, repositories, IP, design assets, and architecture credentials are fully transferred to your business upon project completion."
-  },
-  {
-    q: "How do you handle project communication and updates?",
-    a: "We run asynchronous, transparent communication via dedicated Slack/Teams channels, weekly video sprint reviews, and interactive preview deployments."
-  },
-  {
-    q: "Do you provide ongoing maintenance and technical support?",
-    a: "Yes. Launch is just the beginning. We offer dedicated post-launch support retainers for feature expansion, security patches, and cloud monitoring."
-  },
-  {
-    q: "What is your pricing model?",
-    a: "We work primarily on fixed-price milestones for clearly defined project scopes, or dedicated monthly engineering sprint retainers for evolving products."
-  }
-];
-
-const jsonLdFaq = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://www.apearix.com/resources/faq/#webpage",
-  "name": "Apearix Frequently Asked Questions",
-  "url": "https://www.apearix.com/resources/faq",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": f.a
-    }
-  }))
-};
+// const jsonLdFaq = {
+//   "@context": "https://schema.org",
+//   "@type": "FAQPage",
+//   "@id": "https://www.apearix.com/resources/faq/#webpage",
+//   "name": "Apearix Frequently Asked Questions",
+//   "url": "https://www.apearix.com/resources/faq",
+//   "mainEntity": faqs.map((f) => ({
+//     "@type": "Question",
+//     "name": f.q,
+//     "acceptedAnswer": {
+//       "@type": "Answer",
+//       "text": f.a
+//     }
+//   }))
+// };
 
 export default function FAQPage() {
   return (
     <>
-      <script
+      {/* <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
-      />
+      /> */}
       <main>
         <PageHeader
           badge="Help & Answers"
@@ -91,8 +64,8 @@ export default function FAQPage() {
         />
 
         <section className="py-20 md:py-28 bg-white border-b border-border">
-          <div className="container max-w-7xl mx-auto px-6">
-            <FAQAccordion faqs={faqs} />
+          <div className="container max-w-7xl mx-auto px-6"> 
+            <ApxFAQSection />
           </div>
         </section>
 

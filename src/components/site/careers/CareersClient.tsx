@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import {
   ArrowRight,
   Briefcase,
-  MapPin,
+  Globe,
   Clock,
   DollarSign,
   Search,
@@ -13,6 +13,7 @@ import {
   ChevronUp,
   Sparkles,
   Share2,
+  TrendingUp,
 } from "lucide-react";
 import type { JobFormValues } from "@/schemas/career.schema";
 import { ApplyJobModal } from "./ApplyJobModal";
@@ -127,17 +128,6 @@ export function CareersClient({ initialJobs, departments }: Readonly<CareersClie
             <p className="text-sm text-body max-w-md mx-auto">
               We couldn&apos;t find any roles matching your current filters. Try selecting another department or check back soon!
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedDept("All");
-                setWorkplaceFilter("All");
-                setSearchQuery("");
-              }}
-              className="text-xs font-semibold text-[#6D28F5] hover:underline pt-2 cursor-pointer"
-            >
-              Reset all filters
-            </button>
           </div>
         ) : (
           filteredJobs.map((job) => {
@@ -159,9 +149,7 @@ export function CareersClient({ initialJobs, departments }: Readonly<CareersClie
                           Featured
                         </span>
                       )}
-                      <span className="text-xs text-muted">
-                        {job.job_type} • {job.workplace_type}
-                      </span>
+
                     </div>
 
                     <h3 className="text-xl sm:text-2xl font-bold text-heading tracking-tight">
@@ -170,21 +158,22 @@ export function CareersClient({ initialJobs, departments }: Readonly<CareersClie
 
                     <div className="flex flex-wrap items-center gap-4 text-xs text-muted mt-2.5">
                       <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                        <Globe className="w-3.5 h-3.5 text-[#9CA3AF]" />
                         {job.location}
                       </span>
-                      {job.experience_level && (
+                      {job.job_type && (
                         <span className="flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-[#9CA3AF]" />
+                          {job.job_type}
+                        </span>
+                      )}
+                      {job.experience_level && (
+                        <span className="flex items-center gap-1">
+                          <Briefcase className="w-3.5 h-3.5 text-[#9CA3AF]" />
                           {job.experience_level}
                         </span>
                       )}
-                      {job.is_salary_disclosed && (job.salary_min || job.salary_max) && (
-                        <span className="flex items-center gap-1 text-emerald-700 font-medium">
-                          <DollarSign className="w-3.5 h-3.5" />
-                          {job.salary_currency} {job.salary_min ? job.salary_min.toLocaleString() : "0"} - {job.salary_max ? job.salary_max.toLocaleString() : "Competitive"}
-                        </span>
-                      )}
+
                     </div>
                   </div>
 

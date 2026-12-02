@@ -23,7 +23,7 @@ export default function Apearix() {
                 />
                 <path d="  M 725 492  L 918 827  L 803 827  L 652 572  Z" fill="url(#logoGradient)" />
             </svg>
-            <span className="text-xl sm:text-2xl md:text-3xl font-medium leading-0  text-heading -ml-0.5">
+            <span className="text-2xl md:text-3xl font-medium leading-0  text-heading -ml-0.5">
                 Apearix
             </span>
         </div>

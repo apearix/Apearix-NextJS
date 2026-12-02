@@ -1,8 +1,9 @@
 'use client';
 
 import { motion, type Variants } from 'framer-motion';
-import { ArrowRight, Sparkles, Layers, Globe, Code2, Cpu, ShoppingBag, Server } from 'lucide-react';
+import { ArrowRight, Sparkles, Layers, Globe, Code2, Cpu, ShoppingBag, Server, Workflow, Blocks } from 'lucide-react';
 import Link from 'next/link';
+import { SectionHeader } from '../site/layout/SectionHeader';
 
 // --- Data Configuration ---
 const services = [
@@ -75,7 +76,7 @@ const cardVariants: Variants = {
 
 export function WhatWeBuild() {
     return (
-        <section className="bg-surface py-10 sm:py-16 lg:py-20">
+        <section className="bg-surface-alt py-10 sm:py-16 lg:py-20">
             {/* Subtle background glow effect */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
              w-70 h-70 sm:w-md sm:h-md md:w-150 md:h-150 lg:w-175 lg:h-175 
@@ -85,45 +86,15 @@ export function WhatWeBuild() {
              pointer-events-none"
             />
 
-            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
+            <div id="WhatWeDo" className="relative scroll-mt-30 z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
 
-                {/* --- Section Header --- */}
-                <div className="ustify-between mb-8 gap-6">
-                    <div className="max-w-4xl">
-                        <motion.div
-                            initial={{ opacity: 0, y: -10 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 rounded-full bg-primary-light text-primary text-xs font-semibold tracking-wider uppercase border border-border-accent/40"
-                        >
-                            <span>What We Do - Services</span>
-                        </motion.div>
-
-                        <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: 0.1 }}
-                            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl  text-heading"
-                        >
-                            Technology That Solves <br className="hidden sm:inline" />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-[#7B3FE4] to-accent-purple">
-                                Real Business Problems.
-                            </span>
-                        </motion.h2>
-                    </div>
-
-                    <motion.p
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="max-w-5xl text-base leading-relaxed text-body sm:text-lg"
-                    >
-                        From first line of clean architecture to production scale, we craft dependable digital solutions built around your exact goals.
-                    </motion.p>
-                </div>
+                <SectionHeader
+                    badge="What We Do - Apearix Services"
+                    badgeIcon={Blocks}
+                    title="Technology That Solves"
+                    titleHighlight="Real Business Problems."
+                    subtitle="From first line of clean architecture to production scale, we craft dependable digital solutions built around your exact goals."
+                />
 
                 {/* --- Services Grid --- */}
                 <motion.div
@@ -131,7 +102,7 @@ export function WhatWeBuild() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
-                    className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+                    className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     {services.map((service) => {
                         const { id, title, description, icon: Icon, tags } = service;
@@ -140,7 +111,7 @@ export function WhatWeBuild() {
                             <motion.div
                                 key={id}
                                 variants={cardVariants}
-                                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-border-accent hover:shadow-2xl hover:shadow-glow"
+                                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-200  hover:border-border-accent hover:shadow-2xl hover:shadow-glow"
                             >
                                 {/* Top metadata & Icon */}
                                 <span className="absolute right-8 top-8 text-7xl font-bold  text-muted/10 group-hover:text-primary/20 transition-colors">
@@ -148,7 +119,7 @@ export function WhatWeBuild() {
                                 </span>
                                 <div>
                                     <div className="mb-3 flex items-center justify-between">
-                                        <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary transition-all duration-500 group-hover:bg-primary group-hover:text-white">
+                                        <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary transition-all duration-200 group-hover:bg-primary group-hover:text-white">
                                             <Icon className="w-5 h-5" />
                                         </div>
                                     </div>
@@ -184,7 +155,7 @@ export function WhatWeBuild() {
                 </motion.div>
 
                 {/* --- Bottom CTA Bar --- */}
-                <div className="roles-font mt-10 p-8 sm:p-10 rounded-2xl bg-surface-alt border border-border-accent flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="roles-font mt-10 p-8 sm:p-10 rounded-2xl bg-white border border-border-accent flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="space-y-1 text-center md:text-left">
                         <h3 className="display-font text-xl sm:text-2xl font-bold text-heading">Need a custom software solution tailored to your stack?</h3>
                         <p className="text-sm text-body">Let's discuss your requirements and engineer something extraordinary together.</p>

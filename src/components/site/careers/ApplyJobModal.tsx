@@ -222,10 +222,8 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
               Application
             </span>
             <h3 className="text-xl font-bold text-heading mt-0.5">{job.title}</h3>
-            <p className="text-xs text-muted mt-1">
-              {job.department} • {job.job_type} • {job.workplace_type} ({job.location})
-            </p>
           </div>
+
           <button
             type="button"
             onClick={handleResetAndClose}
@@ -285,7 +283,7 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
                   required
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  placeholder="e.g. Alex"
+                  placeholder="e.g. David"
                   className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
                 />
               </div>
@@ -299,7 +297,7 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
                   required
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  placeholder="e.g. Morgan"
+                  placeholder="e.g. Goggins"
                   className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
                 />
               </div>
@@ -313,7 +311,7 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex.morgan@example.com"
+                  placeholder="team@apearix.com"
                   className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
                 />
               </div>
@@ -326,12 +324,57 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 00000 00000"
                   className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
                 />
               </div>
             </div>
 
+            {/* Notice & Compensation */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="text-xs font-semibold text-heading block mb-1">
+                  Notice Period
+                </label>
+                <select
+                  value={noticePeriod}
+                  onChange={(e) => setNoticePeriod(e.target.value)}
+                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none bg-white"
+                >
+                  <option value="Immediate">Immediate</option>
+                  <option value="15 Days">15 Days</option>
+                  <option value="30 Days">30 Days</option>
+                  <option value="60 Days">60 Days</option>
+                  <option value="90 Days">90 Days</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-heading block mb-1">
+                  Current CTC / Salary
+                </label>
+                <input
+                  type="text"
+                  value={currentCtc}
+                  onChange={(e) => setCurrentCtc(e.target.value)}
+                  placeholder="e.g. $10,000 / ₹7 LPA"
+                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-heading block mb-1">
+                  Expected CTC
+                </label>
+                <input
+                  type="text"
+                  value={expectedCtc}
+                  onChange={(e) => setExpectedCtc(e.target.value)}
+                  placeholder="e.g. $11,000 / ₹8 LPA"
+                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
+                />
+              </div>
+            </div>
             {/* Links */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -369,52 +412,6 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
                   value={portfolioUrl}
                   onChange={(e) => setPortfolioUrl(e.target.value)}
                   placeholder="https://yourwork.dev"
-                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Notice & Compensation */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="text-xs font-semibold text-heading block mb-1">
-                  Notice Period
-                </label>
-                <select
-                  value={noticePeriod}
-                  onChange={(e) => setNoticePeriod(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none bg-white"
-                >
-                  <option value="Immediate">Immediate</option>
-                  <option value="15 Days">15 Days</option>
-                  <option value="30 Days">30 Days</option>
-                  <option value="60 Days">60 Days</option>
-                  <option value="90 Days">90 Days</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-heading block mb-1">
-                  Current CTC / Salary
-                </label>
-                <input
-                  type="text"
-                  value={currentCtc}
-                  onChange={(e) => setCurrentCtc(e.target.value)}
-                  placeholder="e.g. $85,000 / ₹18 LPA"
-                  className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-heading block mb-1">
-                  Expected CTC
-                </label>
-                <input
-                  type="text"
-                  value={expectedCtc}
-                  onChange={(e) => setExpectedCtc(e.target.value)}
-                  placeholder="e.g. $110,000 / ₹24 LPA"
                   className="w-full text-xs p-2.5 rounded-lg border border-border focus:ring-1 focus:ring-[#6D28F5] focus:outline-none"
                 />
               </div>
@@ -486,7 +483,7 @@ export function ApplyJobModal({ job, isOpen, onClose }: Readonly<ApplyJobModalPr
             </div>
 
             {/* Footer Buttons */}
-            <div className="pt-3 border-t border-border flex items-center justify-end gap-3">
+            <div className="pt-4 border-t border-border flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={handleResetAndClose}
