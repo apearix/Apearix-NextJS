@@ -57,7 +57,7 @@ export function FAQSection() {
     };
 
     return (
-        <section id="faq" className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-24">
+        <section id="faq" className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-20">
             {/* Inject Structured Data for SEO */}
             <script
                 type="application/ld+json"
@@ -67,7 +67,7 @@ export function FAQSection() {
             {/* Ambient background glow */}
             <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-125 w-200 -translate-x-1/2 rounded-full bg-[#6D28F5]/5 blur-[150px]" />
 
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mx-auto mb-12 max-w-3xl text-center">
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
@@ -85,7 +85,7 @@ export function FAQSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-balance text-3xl text-heading sm:text-4xl md:text-5xl"
+                        className="text-balance text-3xl font-bold tracking-tight text-heading sm:text-4xl md:text-5xl"
                     >
                         Frequently Asked{' '}
                         <span className="text-transparent bg-clip-text bg-linear-to-r from-[#6D28F5] via-[#7B3FE4] to-[#A855F7]">
