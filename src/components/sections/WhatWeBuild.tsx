@@ -9,45 +9,51 @@ import { SectionHeader } from '../site/layout/SectionHeader';
 const services = [
     {
         id: '01',
-        title: 'Website & SEO',
-        description: 'High-performance web experiences engineered for speed, conversion, and top-tier search engine dominance.',
-        icon: Globe,
-        tags: ['Next.js Performance', 'Core Web Vitals', 'Technical SEO', 'Conversion Architecture'],
+        title: 'Custom Software',
+        description:
+            'Software built around how your business actually works. We replace messy spreadsheets and manual work with clean web apps and SaaS products that grow with you.',
+        icon: Code2,
+        tags: ['Business Web Apps', 'SaaS Products', 'Admin Dashboards', 'Custom APIs'],
     },
     {
         id: '02',
-        title: 'Custom Software',
-        description: 'Bespoke web applications and backend systems built precisely around complex business workflows and operations.',
-        icon: Code2,
-        tags: ['Full-Stack Apps', 'Scalable APIs', 'Database Architecture', 'Enterprise Systems'],
+        title: 'Web & SEO',
+        description:
+            'Fast, mobile-friendly websites designed to show up on Google and bring you real inquiries. Cleanly built from day one so your business looks sharp online.',
+        icon: Globe,
+        tags: ['Business Websites', 'Google SEO', 'Mobile Friendly', 'Fast Loading'],
     },
     {
         id: '03',
         title: 'Chrome Extensions',
-        description: 'Specialized browser tools and productivity extensions that extend functionality and automate browser workflows.',
+        description:
+            'Custom browser extensions that save time on repetitive daily tasks and add handy tools right inside your team or customers browser.',
         icon: Layers,
-        tags: ['Manifest V3', 'Browser Automation', 'Productivity Tools', 'Custom UI Popups'],
+        tags: ['Browser Tools', 'Task Automation', 'Productivity', 'Chrome Store'],
     },
     {
         id: '04',
         title: 'AI & Automation',
-        description: 'Intelligent systems, LLM integrations, and automated pipelines designed to eliminate repetitive manual work.',
+        description:
+            'Connect your daily tools and let smart AI assistants handle repetitive tasks. We build practical chat tools and document search that save hours every week.',
         icon: Cpu,
-        tags: ['AI Agents & RAG', 'Workflow Automation', 'OpenAI & Claude APIs', 'Smart Assistants'],
+        tags: ['AI Assistants', 'Document Search', 'Workflow Setup', 'Smart Tools'],
     },
     {
         id: '05',
-        title: 'E-commerce',
-        description: 'Blazing-fast digital storefronts and robust checkout solutions optimized for maximum user conversion and revenue.',
+        title: 'E-Commerce Stores',
+        description:
+            'Simple, fast online stores made for selling. Easy product management, smooth checkout, and trusted payment gateways like Razorpay and Stripe.',
         icon: ShoppingBag,
-        tags: ['Headless Commerce', 'Stripe & PayPal', 'Inventory Systems', 'Secure Checkouts'],
+        tags: ['Online Stores', 'Razorpay & Stripe', 'Order Management', 'Easy Checkout'],
     },
     {
         id: '06',
-        title: 'Cloud & Maintenance',
-        description: 'Zero-downtime deployment, infrastructure monitoring, security updates, and ongoing technical scaling.',
+        title: 'Maintenance & Support',
+        description:
+            'Ongoing improvements, bug fixes, and technical assistance after launch. We keep your website and software secure, fast, and running smoothly.',
         icon: Server,
-        tags: ['Cloud Infrastructure', '24/7 Monitoring', 'Security Hardening', 'Performance Scaling'],
+        tags: ['Bug Fixes', 'Security Updates', 'Speed Tuning', 'Tech Support'],
     },
 ];
 
@@ -86,7 +92,7 @@ export function WhatWeBuild() {
              pointer-events-none"
             />
 
-            <div id="WhatWeDo" className="relative scroll-mt-30 z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
+            <div id="WhatWeDo" className="relative scroll-mt-30 z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
 
                 <SectionHeader
                     badge="What We Do - Apearix Services"

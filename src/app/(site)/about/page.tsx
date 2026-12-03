@@ -7,14 +7,12 @@ import { AboutPurpose } from "@/components/site/about/AboutPurpose";
 import { AboutPrinciples } from "@/components/site/about/AboutPrinciples";
 import { AboutLeadership } from "@/components/site/about/AboutLeadership";
 import { AboutTeam } from "@/components/site/about/AboutTeam";
-import { AboutCapabilities } from "@/components/site/about/AboutCapabilities";
 import { AboutIndustries } from "@/components/site/about/AboutIndustries";
-import { AboutApproach } from "@/components/site/about/AboutApproach";
-import { ModernTechStack } from "@/components/sections/ModernTechStack";
 import { AboutCommitment } from "@/components/site/about/AboutCommitment";
-import { AboutLife } from "@/components/site/about/AboutLife";
-import { AboutWhyApearix } from "@/components/site/about/AboutWhyApearix";
-import { AboutCTA } from "@/components/site/about/AboutCTA";
+import { WhyApearix } from "@/components/sections/WhyApearix";
+import { LifeAtApearix } from "@/components/site/about/LifeAtApearix";
+import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
+import { HowWeWork } from "@/components/sections/HowWeWork";
 
 export const metadata: Metadata = {
   title: "About Us | Engineering Philosophy & Software Standards",
@@ -84,14 +82,13 @@ export default function AboutPage() {
         <AboutPrinciples />
         <AboutLeadership />
         <AboutTeam />
-        <AboutCapabilities />
+        <WhatWeBuild />
+        <HowWeWork />
         <AboutIndustries />
-        <AboutApproach />
-        <ModernTechStack />
+        <LifeAtApearix />
         <AboutCommitment />
-        <AboutLife />
-        <AboutWhyApearix />
-        <AboutCTA />
+        <WhyApearix />
+        {/* <AboutCTA /> */}
       </main>
     </>
   );

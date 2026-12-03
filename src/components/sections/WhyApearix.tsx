@@ -7,7 +7,6 @@ import {
   Handshake,
   Layers3,
   Rocket,
-  Sparkles,
   Target,
   TrendingUp,
 } from 'lucide-react';
@@ -77,7 +76,7 @@ export function WhyApearix() {
 
         <SectionHeader
           badge="Why Apearix"
-          badgeIcon={Sparkles}
+          badgeIcon={Target}
           title="Built With Purpose."
           titleHighlight="Built to Last."
           subtitle="We combine business understanding, strong engineering, modern technology, and long-term thinking to build digital products that create real value."

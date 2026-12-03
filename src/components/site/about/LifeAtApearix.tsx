@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
-import { AboutContainer, AboutIntro, AboutSection, GradientText } from "./AboutPrimitives";
+import { Target } from "lucide-react"; 
+import { SectionHeader } from "../layout/SectionHeader"; 
 
 const images = [
   [
@@ -35,29 +35,30 @@ const images = [
   ],
 ] as const;
 
-export function AboutLife() {
+export function LifeAtApearix() {
   return (
-    <AboutSection soft>
-      <AboutContainer>
-        <AboutIntro
-          icon={Sparkles}
-          eyebrow="Life at Apearix"
-          title={
-            <>
-              Curiosity, Collaboration and{" "}
-              <span className="block sm:inline">
-                <GradientText>Continuous Growth.</GradientText>
-              </span>
-            </>
-          }
-          description="A glimpse into the culture, collaborative conversations, and creative problem-solving behind our engineering teams."
+    <section
+      id="life-at-apearix"
+      className="relative overflow-hidden bg-surface-alt py-12 sm:py-16 lg:py-24"
+    >
+      {/* Ambient background glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-125 w-212.5 -translate-x-1/2 rounded-full bg-[#6D28F5]/5 blur-[150px]" />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
+
+        <SectionHeader
+          badge="Life at Apearix"
+          badgeIcon={Target}
+          title="Curiosity, Collaboration and"
+          titleHighlight="Continuous Growth."
+          subtitle="A glimpse into the culture, collaborative conversations, and creative problem-solving behind our engineering teams."
         />
 
         <div className="grid gap-6 md:grid-cols-12">
           {images.map(([src, title, desc, span]) => (
             <div
               key={title}
-              className={`group relative min-h-[260px] overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-border-accent hover:shadow-2xl hover:shadow-[#6D28F5]/10 ${span}`}
+              className={`group relative min-h-65 overflow-hidden rounded-2xl border border-border shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-border-accent hover:shadow-2xl hover:shadow-[#6D28F5]/10 ${span}`}
             >
               <Image
                 src={src}
@@ -79,7 +80,9 @@ export function AboutLife() {
             </div>
           ))}
         </div>
-      </AboutContainer>
-    </AboutSection>
+
+      </div>
+    </section>
   );
 }
+
