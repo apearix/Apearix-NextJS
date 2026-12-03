@@ -41,7 +41,7 @@ const architectureLayers = [
 
 export function EngineeringProcess() {
   return (
-    <section id="engineering" className="bg-white py-10 sm:py-16 lg:py-20 overflow-hidden">
+    <section id="engineering" className="bg-white py-12 sm:py-16 lg:py-24 overflow-hidden">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0 ">
 
         {/* --- Header Section --- */}

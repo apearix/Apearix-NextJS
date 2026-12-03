@@ -185,7 +185,6 @@ export default function RootLayout({
       </head>
 
       <body className="min-h-full flex flex-col font-sans selection:bg-[#6D28F5] selection:text-white relative bg-white text-body">
-
         <ApearixPreloader />
 
         <SmoothScroll>

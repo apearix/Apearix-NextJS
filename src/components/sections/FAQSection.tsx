@@ -57,7 +57,7 @@ export function FAQSection() {
     };
 
     return (
-        <section id="faq" className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-20">
+        <section id="faq" className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-24">
             {/* Inject Structured Data for SEO */}
             <script
                 type="application/ld+json"

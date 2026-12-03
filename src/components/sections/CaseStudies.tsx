@@ -56,7 +56,7 @@ export function CaseStudies() {
   return (
     <section
       id="products"
-      className="relative overflow-hidden bg-white py-10 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-24"
     >
       <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-150 w-225 -translate-x-1/2 rounded-full bg-[#6D28F5]/5 blur-[160px]" />
       <div

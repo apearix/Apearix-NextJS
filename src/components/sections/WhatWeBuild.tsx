@@ -76,7 +76,7 @@ const cardVariants: Variants = {
 
 export function WhatWeBuild() {
     return (
-        <section className="bg-surface-alt py-10 sm:py-16 lg:py-20">
+        <section className="bg-surface-alt py-12 sm:py-16 lg:py-24">
             {/* Subtle background glow effect */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
              w-70 h-70 sm:w-md sm:h-md md:w-150 md:h-150 lg:w-175 lg:h-175 

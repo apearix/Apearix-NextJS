@@ -67,8 +67,7 @@ export default function AboutPage() {
           badge="About Apearix"
           title="We Build Technology That Moves Businesses Forward."
           subtitle="From full-stack SaaS platforms to custom AI agents and browser tools, Apearix designs and ships fast, dependable technology tailored to your business."
-          breadcrumbs={[
-            { label: "Company", href: "/company" },
+          breadcrumbs={[ 
             { label: "About", href: "/company/about" },
           ]}
         />

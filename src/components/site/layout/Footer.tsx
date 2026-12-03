@@ -190,6 +190,7 @@ export function Footer() {
                             ))}
                         </ul>
                     </div>
+
                     <div className="md:col-span-3 lg:col-span-2 space-y-4 md:pt-1">
                         <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                             Services
@@ -225,6 +226,7 @@ export function Footer() {
                             ))}
                         </ul>
                     </div>
+                    
                     <div className="md:col-span-3 lg:col-span-2 space-y-4 md:pt-1">
                         <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                             Resources

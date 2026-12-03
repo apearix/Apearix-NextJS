@@ -1,20 +1,17 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import React, { useState } from 'react';
+import React from 'react';
 import { FileStack } from 'lucide-react';
 
 // --- Direct Brand-Accurate Vector SVGs ---
 const NextJsIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 180 180" width="20" height="20" fill="none" {...props}>
-    <mask id="mask0_next_marquee" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180" style={{ maskType: 'alpha' }}>
-      <circle cx="90" cy="90" r="90" fill="black" />
-    </mask>
-    <g mask="url(#mask0_next_marquee)">
-      <circle cx="90" cy="90" r="90" fill="currentColor" />
-      <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="white" />
-      <rect x="115" y="54" width="12" height="72" fill="white" />
-    </g>
+    <circle cx="90" cy="90" r="90" fill="currentColor" />
+    <path
+      d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z"
+      fill="white"
+    />
+    <rect x="115" y="54" width="12" height="72" fill="white" />
   </svg>
 );
 
@@ -110,61 +107,57 @@ const technologies = [
   { name: 'Chrome Extensions', category: 'Browser OS', Icon: ChromeIcon, color: '#4285F4' },
   { name: 'Docker', category: 'DevOps', Icon: DockerIcon, color: '#2496ED' },
   { name: 'Cloudflare', category: 'Edge / CDN', Icon: CloudflareIcon, color: '#F38020' },
-];
+] as const;
 
 const rowOne = technologies.slice(0, 7);
 const rowTwo = technologies.slice(6);
 
-export function ModernTechStack() {
-  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
+const duplicatedRowOne = [...rowOne, ...rowOne];
+const duplicatedRowTwo = [...rowTwo, ...rowTwo];
 
+export function ModernTechStack() {
   return (
-    <section className="bg-surface-alt relative overflow-hidden border-y border-border py-10 sm:py-16 lg:py-20">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-100 w-175 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#6D28F5]/8 blur-[140px]" />
+    <section className="bg-surface-alt relative overflow-x-clip border-y border-border py-12 sm:py-16 lg:py-24">
+      {/* Lightweight Radial Glow (Zero GPU blur filter cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-125 w-200 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(109,40,245,0.08),transparent)]"
+      />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
         {/* Header */}
         <div className="mx-auto mb-12 max-w-4xl text-center space-y-3">
-
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs">
             <FileStack className="h-3.5 w-3.5" />
-            <span>Technology & Architecture</span>
+            <span>Technology &amp; Architecture</span>
           </span>
 
-          <h2
-            className="text-balance text-3xl sm:text-4xl md:text-5xl text-heading font-semibold"
-          >
+          <h2 className="text-balance text-3xl sm:text-4xl md:text-5xl text-heading font-semibold">
             Built With{' '}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-[#6D28F5] via-[#7B3FE4] to-[#A855F7]">
               Modern Technology.
             </span>
           </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-base leading-relaxed text-muted sm:text-lg"
-          >
+          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             We choose proven, maintainable, and type-safe tools to deliver speed, scalability, and long-term architectural stability.
-          </motion.p>
+          </p>
         </div>
       </div>
 
       {/* Edge-Faded Dual Marquee Container */}
-      <div className="relative mx-auto max-w-355 space-y-5 mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div className="relative mx-auto max-w-355 space-y-4 sm:space-y-5 mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         {/* Track 1 */}
         <div className="group flex overflow-hidden">
-          <div className="flex min-w-full shrink-0 animate-[apxMarquee_32s_linear_infinite] items-center gap-4 pr-4 group-hover:[animation-play-state:paused]">
-            {[...rowOne, ...rowOne].map((tech, index) => {
+          <div className="flex min-w-full shrink-0 animate-[apxMarquee_32s_linear_infinite] items-center gap-3 sm:gap-4 pr-3 sm:pr-4 will-change-transform group-hover:[animation-play-state:paused]">
+            {duplicatedRowOne.map((tech, index) => {
               const { Icon } = tech;
               return (
                 <div
                   key={`${tech.name}-r1-${index}`}
-                  onMouseEnter={() => setHoveredTech(`${tech.name} (${tech.category})`)}
-                  onMouseLeave={() => setHoveredTech(null)}
-                  className="flex cursor-pointer items-center gap-3.5 rounded-2xl border border-border bg-surface px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#6D28F5] hover:bg-white hover:shadow-xl hover:shadow-[#6D28F5]/10"
+                  title={tech.name}
+                  aria-label={tech.name}
+                  className="flex cursor-pointer items-center justify-center sm:justify-start sm:gap-3.5 rounded-2xl border border-border bg-surface  sm:px-5 sm:py-4 transition-[transform,border-color,background-color,box-shadow] duration-300 hover:border-[#6D28F5] hover:bg-white"
                 >
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -172,7 +165,7 @@ export function ModernTechStack() {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="hidden sm:block">
                     <div className="text-sm font-bold text-heading">{tech.name}</div>
                     <div className="text-xs font-medium text-muted">{tech.category}</div>
                   </div>
@@ -184,15 +177,15 @@ export function ModernTechStack() {
 
         {/* Track 2 */}
         <div className="group flex overflow-hidden">
-          <div className="flex min-w-full shrink-0 animate-[apxMarqueeReverse_36s_linear_infinite] items-center gap-4 pr-4 group-hover:[animation-play-state:paused]">
-            {[...rowTwo, ...rowTwo].map((tech, index) => {
+          <div className="flex min-w-full shrink-0 animate-[apxMarqueeReverse_36s_linear_infinite] items-center gap-3 sm:gap-4 pr-3 sm:pr-4 will-change-transform group-hover:[animation-play-state:paused]">
+            {duplicatedRowTwo.map((tech, index) => {
               const { Icon } = tech;
               return (
                 <div
                   key={`${tech.name}-r2-${index}`}
-                  onMouseEnter={() => setHoveredTech(`${tech.name} (${tech.category})`)}
-                  onMouseLeave={() => setHoveredTech(null)}
-                  className="flex cursor-pointer items-center gap-3.5 rounded-2xl border border-border bg-surface px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#6D28F5] hover:bg-white hover:shadow-xl hover:shadow-[#6D28F5]/10"
+                  title={tech.name}
+                  aria-label={tech.name}
+                  className="flex cursor-pointer items-center justify-center sm:justify-start sm:gap-3.5 rounded-2xl border border-border bg-surface  sm:px-5 sm:py-4 transition-[transform,border-color,background-color,box-shadow] duration-300 hover:border-[#6D28F5] hover:bg-white"
                 >
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -200,7 +193,7 @@ export function ModernTechStack() {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="hidden sm:block">
                     <div className="text-sm font-bold text-heading">{tech.name}</div>
                     <div className="text-xs font-medium text-muted">{tech.category}</div>
                   </div>
@@ -213,12 +206,20 @@ export function ModernTechStack() {
 
       <style jsx>{`
         @keyframes apxMarquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
+          0% {
+            transform: translate3d(0%, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
         }
         @keyframes apxMarqueeReverse {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0%); }
+          0% {
+            transform: translate3d(-50%, 0, 0);
+          }
+          100% {
+            transform: translate3d(0%, 0, 0);
+          }
         }
       `}</style>
     </section>

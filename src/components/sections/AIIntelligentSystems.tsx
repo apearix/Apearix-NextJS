@@ -140,7 +140,7 @@ const pipelineSteps = ['Context', 'Reasoning', 'Decision', 'Action', 'Outcome'];
 
 export function AIIntelligentSystems() {
     return (
-        <section className="relative w-full bg-footer  py-10 sm:py-16 lg:py-20 overflow-hidden">
+        <section className="relative w-full bg-footer  py-12 sm:py-16 lg:py-24 overflow-hidden">
 
             {/* Deep Purple Ambient Glows */}
             <div className="absolute top-0 left-0 w-150 h-150 rounded-full bg-[radial-gradient(circle_at_top_left,rgba(109,40,245,0.12)_0%,transparent_60%)] blur-3xl pointer-events-none" />

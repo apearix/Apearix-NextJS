@@ -67,7 +67,7 @@ export default function ContactPage() {
           badge="Get In Touch"
           title="Let's build software that lasts."
           subtitle="Whether you are starting with a new idea or scaling an existing product, our engineering team is ready to collaborate."
-          breadcrumbs={[{ label: "Company", href: "/company/about" }, { label: "Contact", href: "/company/contact" }]}
+          breadcrumbs={[{ label: "Company", href: "/about" }, { label: "Contact", href: "/contact" }]}
         />
         <ContactSection /> 
       </main>

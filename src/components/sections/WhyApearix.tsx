@@ -68,7 +68,7 @@ export function WhyApearix() {
   return (
     <section
       id="why-apearix"
-      className="relative overflow-hidden bg-surface-alt py-10 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-surface-alt py-12 sm:py-16 lg:py-24"
     >
       {/* Ambient background glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-125 w-212.5 -translate-x-1/2 rounded-full bg-[#6D28F5]/5 blur-[150px]" />

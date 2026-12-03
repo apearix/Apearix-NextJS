@@ -37,6 +37,22 @@ const DEFAULT_SAMPLE_PAGES: Record<string, PageFormValues> = {
   },
 };
 
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/&amp;|&/g, "and")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+
+const decodeHtmlEntities = (text: string) =>
+  text
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .trim();
+
 export async function generateStaticParams() {
   try {
     const { items } = await fetchPublishedPages();
@@ -110,13 +126,14 @@ export default async function DynamicCustomPage({ params }: PageProps) {
     notFound();
   }
 
-  const formattedDate = page.updated_at || page.published_at
-    ? new Date(page.updated_at || page.published_at!).toLocaleDateString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    })
-    : null;
+  const formattedDate =
+    page.updated_at || page.published_at
+      ? new Date(page.updated_at || page.published_at!).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
+      : null;
 
   const badge = decodedSlug.includes("privacy")
     ? "Legal Compliance"
@@ -143,6 +160,24 @@ export default async function DynamicCustomPage({ params }: PageProps) {
     ...(page.updated_at ? { dateModified: page.updated_at } : {}),
   };
 
+  const tocItems = page.content
+    ? Array.from(page.content.matchAll(/<h3[^>]*>(.*?)<\/h3>/gi)).map((match) => {
+      const rawText = decodeHtmlEntities(match[1]);
+      return {
+        id: slugify(rawText),
+        text: rawText,
+      };
+    })
+    : [];
+
+  const processedContent = page.content
+    ? page.content.replace(/<h3([^>]*)>(.*?)<\/h3>/gi, (_, attrs, inner) => {
+      const plainText = decodeHtmlEntities(inner);
+      const id = slugify(plainText);
+      return `<h3${attrs} id="${id}" class="scroll-mt-28">${inner}</h3>`;
+    })
+    : "";
+
   return (
     <>
       <script
@@ -151,18 +186,61 @@ export default async function DynamicCustomPage({ params }: PageProps) {
       />
       <main>
         <PageHeader
+          badge={badge}
           title={page.title}
           subtitle={subtitle}
           breadcrumbs={[{ label: page.title, href: `/${page.slug}` }]}
         />
 
-        <section className="py-16 bg-white border-b border-border">
-          <div className="container max-w-7xl mx-auto px-6">
-            <div className="max-w-4xl mx-auto">
+        <section className="overflow-x-clip border-b border-border bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
+            <div className="grid grid-cols-1 items-start sm:gap-8 lg:grid-cols-12 lg:gap-12">
+              {tocItems.length > 0 && (
+                <aside className="lg:sticky lg:top-24 lg:col-span-4 xl:col-span-3">
+                  <div className="rounded-2xl border border-border bg-surface p-5">
+                    <div className="flex items-center justify-between border-b border-border pb-3">
+                      <h2 className="text-xs font-bold uppercase tracking-wider text-heading">
+                        On This Page
+                      </h2>
+                      <span className="rounded-full bg-primary-light px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                        {tocItems.length}
+                      </span>
+                    </div>
+
+                    <nav
+                      aria-label="Table of contents"
+                      className="mt-3 max-h-[calc(100vh-11rem)] overflow-y-auto pr-1"
+                    >
+                      <ul className="space-y-1 border-l border-border">
+                        {tocItems.map((item) => (
+                          <li key={item.id}>
+                            <a
+                              href={`#${item.id}`}
+                              className="-ml-px block rounded-r-lg border-l-2 border-transparent py-1.5 pl-3.5 text-xs font-medium leading-snug text-body transition-colors duration-150 hover:border-primary hover:bg-primary-light/50 hover:text-primary"
+                            >
+                              {item.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  </div>
+                </aside>
+              )}
               <div
-                className="prose prose-slate max-w-none text-body leading-relaxed prose-headings:text-heading prose-headings:font-bold prose-headings:tracking-tight prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-body prose-p:leading-relaxed prose-a:text-[#6D28F5] prose-a:underline prose-a:font-semibold hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:text-[#6D28F5] prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-strong:text-heading prose-strong:font-semibold"
-                dangerouslySetInnerHTML={{ __html: page.content || "<p>No content available.</p>" }}
-              />
+                className={
+                  tocItems.length > 0
+                    ? "lg:col-span-8 xl:col-span-9"
+                    : "lg:col-span-12"
+                }
+              >
+                <div
+                  className="prose prose-slate max-w-none leading-relaxed text-body prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-heading prose-h1:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h2:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-p:leading-relaxed prose-p:text-body prose-a:font-semibold prose-a:text-primary prose-a:underline hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:rounded prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:text-xs prose-code:text-primary prose-strong:font-semibold prose-strong:text-heading"
+                  dangerouslySetInnerHTML={{
+                    __html: processedContent || "<p>No content available.</p>",
+                  }}
+                />
+              </div>
             </div>
           </div>
         </section>
