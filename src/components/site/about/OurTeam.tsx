@@ -72,7 +72,7 @@ export default function OurTeam() {
                                     src={member.image}
                                     alt={member.name}
                                     fill
-                                    className="object-cover grayscale-[35%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                                    className="object-cover grayscale-[100%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                                 />
 
                                 {/* 2. Dark Bottom Gradient Overlay (for crisp white text readability) */}

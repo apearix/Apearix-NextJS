@@ -53,15 +53,6 @@ export const whoWeAreCards: AboutCard[] = [
   { title: "Long-term perspective", description: "Make technology decisions with future improvement and growth in mind.", icon: TrendingUp },
 ];
 
-export const principles: AboutCard[] = [
-  { title: "Innovation", description: "We explore better ways to solve problems through technology.", icon: Lightbulb },
-  { title: "Ownership", description: "We take responsibility for the quality and impact of our work.", icon: Handshake },
-  { title: "Transparency", description: "We value clear communication and honest collaboration.", icon: MessagesSquare },
-  { title: "Excellence", description: "We focus on quality, performance and attention to detail.", icon: Award },
-  { title: "Collaboration", description: "We believe great outcomes come from working together.", icon: Users },
-  { title: "Continuous Learning", description: "We keep learning, improving and adapting to new technologies.", icon: GraduationCap },
-];
-
 export const capabilities: AboutCard[] = [
   { title: "Custom Software Development", description: "Purpose-built applications shaped around business workflows.", icon: Code2 },
   { title: "Web Application Development", description: "Responsive, maintainable web platforms and experiences.", icon: Monitor },
@@ -115,4 +106,43 @@ export const whyApearix: AboutCard[] = [
   { title: "User-focused experiences", description: "Make products understandable, accessible and useful.", icon: HeartHandshake },
   { title: "Transparent collaboration", description: "Keep communication clear throughout the work.", icon: MessagesSquare },
   { title: "Continuous improvement", description: "Treat launch as a milestone, not the end of the process.", icon: RefreshCw },
+];
+
+export const principles: AboutCard[] = [
+  {
+    title: "Business First",
+    description:
+      "We understand your business goals and daily problems first, then pick the right technology to solve them.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: "Clean & Reliable Code",
+    description:
+      "We build software that runs fast, stays secure, and is easy to update as your needs change.",
+    icon: Layers3,
+  },
+  {
+    title: "Honest Communication",
+    description:
+      "You always know what we are building, why we chose a solution, and how your project is progressing.",
+    icon: MessagesSquare,
+  },
+  {
+    title: "Full Ownership",
+    description:
+      "We treat your product like our own. We care about real results, not just finishing tasks on a checklist.",
+    icon: Handshake,
+  },
+  {
+    title: "Ready to Grow",
+    description:
+      "We set up a strong base from day one so your app can handle more users and new features without breaking.",
+    icon: TrendingUp,
+  },
+  {
+    title: "Support Beyond Launch",
+    description:
+      "Going live is just the start. We stick around to fix issues, improve speed, and help your product grow.",
+    icon: RefreshCw,
+  },
 ];

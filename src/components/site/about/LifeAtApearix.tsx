@@ -4,31 +4,31 @@ import { SectionHeader } from "../layout/SectionHeader";
 
 const images = [
   [
-    "/image/about/team-collab.jpg",
+    "/apearix/culture/team-collaboration.png",
     "Team collaboration",
     "Sharing ideas, whiteboarding architectures, and solving complex problems together.",
     "md:col-span-7 md:min-h-[360px]",
   ],
   [
-    "/image/about/team-ideas.jpg",
+    "/apearix/culture/team-ideas.png",
     "Ideas in motion",
     "Brainstorming workflows and engineering rapid prototypes.",
     "md:col-span-5 md:min-h-[360px]",
   ],
   [
-    "/image/about/team-learning.jpg",
+    "/apearix/culture/learning-together.png",
     "Learning together",
     "Continuous upskilling in modern full-stack architectures and AI paradigms.",
     "md:col-span-4 min-h-[220px]",
   ],
   [
-    "/image/about/team-creative.jpg",
+    "/apearix/culture/creative-problem-solving.png",
     "Creative problem-solving",
     "Designing intuitive user experiences around real-world human needs.",
     "md:col-span-4 min-h-[220px]",
   ],
   [
-    "/image/about/team-workspace.jpg",
+    "/apearix/culture/building-together.png",
     "Building together",
     "Focused development sprints delivering dependable, high-speed software.",
     "md:col-span-4 min-h-[220px]",

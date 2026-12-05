@@ -21,7 +21,7 @@ export function AboutLeadership() {
               {/* Founder Portrait */}
               <div className="relative min-h-90 overflow-hidden bg-primary-light sm:min-h-110 lg:min-h-120">
                 <Image
-                  src="/team/apearix-founder-dharmendra.png"
+                  src="/apearix/team/apearix-founder-dharmendra.png"
                   alt="Apearix founder portrait"
                   fill
                   className="object-cover object-center transition-transform duration-700 hover:scale-105"

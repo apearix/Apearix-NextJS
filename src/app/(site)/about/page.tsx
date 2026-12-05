@@ -88,8 +88,7 @@ export default function AboutPage() {
         <AboutJourney />
         <AboutPrinciples />
         <AboutIndustries />
-        {/* <AboutCommitment /> */}
-        <WhyApearix />
+        {/* <AboutCommitment /> */} 
         <AboutCTA />
       </main>
     </>
