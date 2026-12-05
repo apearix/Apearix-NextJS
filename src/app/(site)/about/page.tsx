@@ -13,6 +13,8 @@ import { WhyApearix } from "@/components/sections/WhyApearix";
 import { LifeAtApearix } from "@/components/site/about/LifeAtApearix";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
 import { HowWeWork } from "@/components/sections/HowWeWork";
+import { AboutCTA } from "@/components/site/about/AboutCTA";
+import OurTeam from "@/components/site/about/OurTeam";
 
 export const metadata: Metadata = {
   title: "About Us | Engineering Philosophy & Software Standards",
@@ -75,20 +77,20 @@ export default function AboutPage() {
       />
       <main>
         <AboutHero />
-        <AboutProof />
         <AboutWhoWeAre />
-        <AboutJourney />
-        <AboutPurpose />
-        <AboutPrinciples />
-        <AboutLeadership />
-        <AboutTeam />
+        <AboutProof />
         <WhatWeBuild />
         <HowWeWork />
-        <AboutIndustries />
+        <AboutLeadership />
+        <OurTeam />
+        <AboutPurpose />
         <LifeAtApearix />
-        <AboutCommitment />
+        <AboutJourney />
+        <AboutPrinciples />
+        <AboutIndustries />
+        {/* <AboutCommitment /> */}
         <WhyApearix />
-        {/* <AboutCTA /> */}
+        <AboutCTA />
       </main>
     </>
   );

@@ -119,7 +119,7 @@ export default function Home() {
       <ModernTechStack />
       <PerformanceSEO />
       <ApxFAQSection />
-      <CTASection />
+      {/* <CTASection /> */}
 
       {/* <Metrics /> */}
       {/* <Testimonials /> */}

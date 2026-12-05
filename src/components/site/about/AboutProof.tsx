@@ -10,7 +10,9 @@ import {
   Layers3,
   ShieldCheck,
   Sparkles,
+  Users,
 } from 'lucide-react';
+import { SectionHeader } from '../layout/SectionHeader';
 
 const studioPillars = [
   {
@@ -110,12 +112,14 @@ export function AboutProof() {
   const activePillar = studioPillars[activeIndex];
 
   return (
-    <section className="relative overflow-x-clip border-y border-border bg-surface-alt py-14 sm:py-20 lg:py-24">
+    <section className="relative overflow-x-clip border-y border-border py-12 sm:py-16 lg:py-24">
       {/* Subtle Ambient Radial Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[840px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(109,40,245,0.08),transparent)]"
       />
+
+
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
         {/* Equal-height two-column layout */}
@@ -135,7 +139,7 @@ export function AboutProof() {
                   transform: 'var(--tilt)',
                 } as React.CSSProperties
               }
-              className="group/media relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-footer p-6 sm:p-8 shadow-[0_28px_70px_-18px_rgba(15,23,42,0.45)] transition-transform duration-300 ease-out will-change-transform"
+              className="group/media relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-footer p-6 sm:p-8 md:shadow-[0_28px_70px_-18px_rgba(15,23,42,0.45)] transition-transform duration-300 ease-out will-change-transform"
             >
               {/* Background Image */}
               <Image
@@ -255,11 +259,10 @@ export function AboutProof() {
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         onMouseEnter={() => setActiveIndex(idx)}
-                        className={`cursor-pointer rounded-xl border py-2 text-center text-xs font-semibold transition-all duration-200 ${
-                          isActive
-                            ? 'border-primary bg-primary text-white shadow-md shadow-primary/30'
-                            : 'border-white/15 bg-white/5 text-white/75 hover:border-white/30 hover:bg-white/10 hover:text-white'
-                        }`}
+                        className={`cursor-pointer rounded-xl border py-2 text-center text-xs font-semibold transition-all duration-200 ${isActive
+                          ? 'border-primary bg-primary text-white shadow-md shadow-primary/30'
+                          : 'border-white/15 bg-white/5 text-white/75 hover:border-white/30 hover:bg-white/10 hover:text-white'
+                          }`}
                       >
                         {item.word}
                       </button>
@@ -277,19 +280,15 @@ export function AboutProof() {
 
           {/* Right Column: Crisp Narrative + Synced 2x2 Grid */}
           <div className="lg:col-span-6 flex flex-col justify-between">
+            <SectionHeader
+              badge="Apearix at a Glance"
+              badgeIcon={Users}
+              title="Engineering, clarity, and digital"
+              titleHighlight="Craft in one team."
+              subtitle=" From early product planning to post-launch growth, we build reliable software shaped around real business goals."
+            />
+
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Apearix at a Glance</span>
-              </div>
-
-              <h2 className="text-balance text-3xl font-bold leading-[1.14] tracking-tight text-heading sm:text-4xl lg:text-[2.6rem]">
-                Engineering, clarity, and digital craft in one team.
-              </h2>
-
-              <p className="mt-3.5 text-base leading-relaxed text-body">
-                From early product planning to post-launch growth, we build reliable software shaped around real business goals.
-              </p>
 
               {/* Compact 2x2 Principle Cards (Synced with Left SVG Pillar) */}
               <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -306,28 +305,25 @@ export function AboutProof() {
                       }}
                       onMouseLeave={() => setIsPaused(false)}
                       onClick={() => setActiveIndex(idx)}
-                      className={`group/card cursor-pointer rounded-2xl border p-4 text-left transition-[transform,border-color,box-shadow,background-color] duration-200 will-change-transform ${
-                        isSynced
-                          ? 'border-border-accent bg-white -translate-y-0.5 shadow-md shadow-primary/8'
-                          : 'border-border bg-white/85 hover:border-border-accent hover:bg-white'
-                      }`}
+                      className={`group/card cursor-pointer rounded-2xl border p-4 text-left transition-[transform,border-color,box-shadow,background-color] duration-200 will-change-transform ${isSynced
+                        ? 'border-border-accent bg-white -translate-y-0.5 shadow-md shadow-primary/8'
+                        : 'border-border bg-white/85 hover:border-border-accent hover:bg-white'
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
-                            isSynced
-                              ? 'bg-primary text-white'
-                              : 'bg-primary-light text-primary group-hover/card:bg-primary group-hover/card:text-white'
-                          }`}
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${isSynced
+                            ? 'bg-primary text-white'
+                            : 'bg-primary-light text-primary group-hover/card:bg-primary group-hover/card:text-white'
+                            }`}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
                         <h3
-                          className={`text-sm font-bold transition-colors ${
-                            isSynced
-                              ? 'text-primary'
-                              : 'text-heading group-hover/card:text-primary'
-                          }`}
+                          className={`text-sm font-bold transition-colors ${isSynced
+                            ? 'text-primary'
+                            : 'text-heading group-hover/card:text-primary'
+                            }`}
                         >
                           {item.title}
                         </h3>

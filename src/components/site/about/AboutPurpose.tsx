@@ -1,26 +1,20 @@
-import { Target, Telescope } from "lucide-react";
+import { Flag, Target, Telescope } from "lucide-react";
 import { AboutContainer, AboutIntro, AboutSection, GradientText } from "./AboutPrimitives";
+import { SectionCenter } from "../layout/SectionCenter";
 
 export function AboutPurpose() {
   return (
-    <AboutSection>
-      <AboutContainer>
-        <AboutIntro
-          centered
-          icon={Target}
-          eyebrow="Our Purpose"
-          title={
-            <>
-              Driven by Purpose.{" "}
-              <span className="block sm:inline">
-                <GradientText>Built for Impact.</GradientText>
-              </span>
-            </>
-          }
-          description="Clear intentions guide everything we build, ensuring every product delivers measurable business value."
+    <section className="relative overflow-x-clip border-y border-border py-12 sm:py-16 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
+        <SectionCenter
+          badge="Our Purpose"
+          badgeIcon={Flag}
+          title="Driven by Purpose."
+          titleHighlight="Built for Impact."
+          subtitle="Clear intentions guide everything we build, ensuring every product delivers measurable business value."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 pt-4">
           {/* Mission Card */}
           <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-8 md:p-10 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-border-accent hover:shadow-2xl hover:shadow-[#6D28F5]/10">
             <div>
@@ -55,7 +49,7 @@ export function AboutPurpose() {
             </div>
           </article>
         </div>
-      </AboutContainer>
-    </AboutSection>
+      </div>
+    </section>
   );
 }

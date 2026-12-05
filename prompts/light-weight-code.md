@@ -20,5 +20,4 @@ Analyze the provided component code strictly for **Scroll Jank, Frame Drops, Mai
 2. **Optimized Code:** Complete, production-ready, drop-in replacement code (only if fixes were needed).
 3. **Summary of Gains:** Brief 2-3 line summary of what became lighter/faster.
 
-Here is the component code to audit:
-[PASTE YOUR CODE HERE]
+Here is the component code to audit: 

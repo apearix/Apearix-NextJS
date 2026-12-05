@@ -26,7 +26,7 @@ export function SectionHeader({
                         <span>{badge}</span>
                     </span>
                 )}
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl  text-heading" >
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-heading" >
                     {title}{' '}
                     {titleHighlight && (
                         <>

@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, Clock, ArrowUpRight, Sparkles, Layers } from "lucide-react";
+import { Search, Clock, ArrowUpRight, Sparkles, Layers, Lightbulb, Flame } from "lucide-react";
 import type { BlogCategory, BlogPost } from "@/lib/services/site/blogs";
 import { BlogAuthorAvatar, BlogCoverImage } from "@/components/site/blogs/BlogMedia";
 import { BlogCard } from "@/components/site/blogs/BlogCard";
@@ -60,15 +60,32 @@ export default function BlogIndexClient({
           className="absolute -top-32 left-1/2 -translate-x-1/2 w-180 h-90 bg-primary/10 rounded-full blur-[120px] pointer-events-none"
           aria-hidden="true"
         />
+        {/* Base Subtle Dotted Matrix Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-size-[16px_16px] mask-[radial-gradient(ellipse_75%_65%_at_50%_25%,#000_45%,transparent_100%)] opacity-55"
+        />
+
+        {/* Interactive Cursor-Following Purple Matrix Highlight (Desktop Hover) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/header:opacity-100 bg-[radial-gradient(#6D28F5_1.2px,transparent_1.2px)] bg-size-[16px_16px]"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #000 0%, transparent 100%)',
+            maskImage:
+              'radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #000 0%, transparent 100%)',
+          }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 2xl:px-0  relative z-10">
           {/* Header pill & title */}
-          <div className="max-w-4xl mb-6 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-light border border-border-accent text-primary text-xs font-semibold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="max-w-4xl mb-6 space-y-3"> 
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-sm font-semibold tracking-wider uppercase text-heading shadow-2xs">
+              <Flame  className="h-5 w-5 text-amber-500" />
               <span>Engineering Insights</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-heading tracking-tight text-balance leading-[1.15]">
+            </span>
+            <h1 className="pb-1 text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[3.85rem]  text-balance">
               Insights, Systems & Production Engineering
             </h1>
             <p className="text-base sm:text-lg text-body leading-relaxed max-w-2xl">

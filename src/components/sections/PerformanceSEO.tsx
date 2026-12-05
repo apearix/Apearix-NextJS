@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { Sparkles, ArrowRight, Search, Gauge, Smartphone, Binary } from 'lucide-react';
+import { SearchCheck, ArrowRight, Search, Gauge, Smartphone, Binary } from 'lucide-react';
 import Link from 'next/link';
 import { SectionHeader } from '../site/layout/SectionHeader';
 
@@ -100,7 +100,7 @@ export function PerformanceSEO() {
             <div className="lg:col-span-6">
               <SectionHeader
                 badge="Engineered for Discoverability"
-                badgeIcon={Sparkles}
+                badgeIcon={SearchCheck}
                 title="Built to Be Found."
                 titleHighlight="Built to Be Fast."
                 subtitle="We build SEO and speed directly into the core of every product from day one, never as an afterthought."

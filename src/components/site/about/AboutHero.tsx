@@ -89,7 +89,7 @@ export function AboutHero() {
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="group/hero relative w-full overflow-x-clip bg-background pt-28 pb-14 sm:pt-32 sm:pb-18 lg:pb-24"
+      className="group/hero relative w-full overflow-x-clip bg-background py-20 pb-16 sm:py-16 lg:py-24"
       style={
         {
           '--mouse-x': '50%',
@@ -129,14 +129,14 @@ export function AboutHero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Story, Identity & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
+
             <span className="mb-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs">
               <Blocks className="h-3.5 w-3.5" />
               <span>About Apearix</span>
             </span>
 
             {/* Headline */}
-            <h1 className="max-w-3xl pb-1.5 text-[2.35rem] font-bold leading-[1.08] tracking-[-0.03em] text-heading sm:text-5xl md:text-6xl lg:text-[3.85rem]">
+            <h1 className="max-w-3xl pb-1.5 text-heading  text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[3.85rem]">
               We Build Technology That{' '}
               <span className="block">
                 <GradientText>Moves Businesses Forward.</GradientText>
@@ -279,8 +279,8 @@ export function AboutHero() {
                       onMouseEnter={() => setActiveStep(index)}
                       aria-pressed={isActive}
                       className={`relative cursor-pointer rounded-xl border px-1.5 py-2.5 text-center transition-all duration-200 ${isActive
-                          ? 'border-primary bg-primary text-white shadow-sm shadow-primary/20 -translate-y-0.5'
-                          : 'border-border bg-white text-muted hover:border-border-accent hover:text-primary'
+                        ? 'border-primary bg-primary text-white shadow-sm shadow-primary/20 -translate-y-0.5'
+                        : 'border-border bg-white text-muted hover:border-border-accent hover:text-primary'
                         }`}
                     >
                       <Icon
@@ -309,7 +309,7 @@ export function AboutHero() {
 
             {/* Dark Contrast Proof Bar */}
             <div className="relative mt-4 grid grid-cols-2 divide-x divide-white/15 rounded-2xl bg-footer px-3 py-3.5 text-center text-white">
-              
+
               <div>
                 <div className="text-lg sm:text-xl font-bold tracking-tight text-white">
                   15+

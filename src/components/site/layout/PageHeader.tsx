@@ -108,7 +108,7 @@ export function PageHeader({
               </span>
             )}
 
-            <h1 className="pb-1 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight bg-linear-to-r from-heading via-primary to-[#7e4caf] bg-clip-text text-transparent text-balance leading-[1.12]">
+            <h1 className="pb-1 text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[3.85rem] bg-linear-to-r from-heading via-primary to-[#7e4caf] bg-clip-text text-transparent text-balance">
               {title}
             </h1>
 

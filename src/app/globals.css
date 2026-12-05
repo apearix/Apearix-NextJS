@@ -37,22 +37,23 @@
   .roles-font,
   :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.08;
   }
 
   :is(h1, h2, h3, h4, h5, h6) {
-    letter-spacing: -.045em;
+    letter-spacing: -.03em;
   }
 
   h1 {
-    @apply font-extrabold leading-[1.08];
+    @apply font-extrabold;
   }
 
   :is(h2, h3, h4, h5, h6) {
-    @apply font-bold leading-[1.08];
+    @apply font-bold;
   }
 
-  .site-font  :is(h2, h3, h4, h5, h6) {
-    @apply font-site-bold leading-[1.08];
+  .site-font :is(h2, h3, h4, h5, h6) {
+    @apply font-site-bold;
   }
 
   a,

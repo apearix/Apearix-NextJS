@@ -1,25 +1,20 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Target } from "lucide-react";
 import { AboutContainer, AboutIntro, AboutSection, GradientText } from "./AboutPrimitives";
 import { principles } from "./about-data";
+import { SectionHeader } from "../layout/SectionHeader";
 
 export function AboutPrinciples() {
   return (
     <AboutSection soft>
       <AboutContainer>
-        <AboutIntro
-          icon={ShieldCheck}
-          eyebrow="What Guides Us"
-          title={
-            <>
-              The Principles Behind{" "}
-              <span className="block sm:inline">
-                <GradientText>Everything We Build.</GradientText>
-              </span>
-            </>
-          }
-          description="A strong foundation of engineering integrity, transparent communication, and continuous learning defines our standard of work."
+        <SectionHeader
+          badge="What Guides Us"
+          badgeIcon={ShieldCheck}
+          title="The Principles Behind"
+          titleHighlight="Everything We Build."
+          subtitle="A strong foundation of engineering integrity, transparent communication, and continuous learning defines our standard of work."
         />
-
+        
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {principles.map((item, index) => {
             const Icon = item.icon;

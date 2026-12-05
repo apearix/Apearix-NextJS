@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { FileStack } from 'lucide-react';
+import { SectionCenter } from '../site/layout/SectionCenter';
 
 // --- Direct Brand-Accurate Vector SVGs ---
 const NextJsIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -125,24 +126,13 @@ export function ModernTechStack() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 2xl:px-0">
-        {/* Header */}
-        <div className="mx-auto mb-12 max-w-4xl text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs">
-            <FileStack className="h-3.5 w-3.5" />
-            <span>Technology &amp; Architecture</span>
-          </span>
-
-          <h2 className="text-balance text-3xl sm:text-4xl md:text-5xl text-heading font-semibold">
-            Built With{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-[#6D28F5] via-[#7B3FE4] to-[#A855F7]">
-              Modern Technology.
-            </span>
-          </h2>
-
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            We choose proven, maintainable, and type-safe tools to deliver speed, scalability, and long-term architectural stability.
-          </p>
-        </div>
+        <SectionCenter
+          badge="Technology &amp; Architecture"
+          badgeIcon={FileStack}
+          title="Built With"
+          titleHighlight="Modern Technology."
+          subtitle="We choose proven, maintainable, and type-safe tools to deliver speed, scalability, and long-term architectural stability."
+        />
       </div>
 
       {/* Edge-Faded Dual Marquee Container */}

@@ -16,8 +16,8 @@ export function AboutSection({
   return (
     <section
       id={id}
-      className={`relative overflow-hidden py-10 sm:py-16 lg:py-20 ${
-        soft ? "bg-surface" : "bg-white"
+      className={`relative overflow-hidden py-12 sm:py-16 lg:py-24 ${
+        soft ? "bg-surface-alt" : "bg-white"
       } ${className}`}
     >
       {/* Ambient background glow consistent with home sections */}
