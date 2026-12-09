@@ -31,7 +31,7 @@ export const portfolioProjects: ExtendedProjectItem[] = [
     category: "SaaS",
     industry: "FinTech & Accounting",
     thumbnail:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1280&q=80",
+      "https://www.apearix.com/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzay0a7sl%2Fimage%2Fupload%2Fv1795831599%2Fapearix%2Fblogs%2Fahfgz5eh5wjyzw3h7y3e.png&w=1200&q=75",
     techStack: ["Next.js", "NestJS", "PostgreSQL", "Tailwind CSS"],
     impactMetric: "Instant ledger & reminders",
     status: "Live",
