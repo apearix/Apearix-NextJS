@@ -24,7 +24,7 @@ export function AboutLeadership() {
                   src="/apearix/team/apearix-founder-dharmendra.png"
                   alt="Apearix founder portrait"
                   fill
-                  className="object-cover object-center transition-transform duration-700 hover:scale-105"
+                  className="object-cover object-top xl:object-center transition-transform duration-700 hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-footer/70 via-transparent to-primary/10" />

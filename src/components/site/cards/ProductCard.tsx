@@ -46,11 +46,10 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         delay: index * 0.1,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:border-[#C4B5FD] hover:shadow-xl hover:shadow-primary/10 ${
-        isFeatured
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:border-[#C4B5FD] hover:shadow-xl hover:shadow-primary/10 ${isFeatured
           ? 'border-border-accent bg-linear-to-b from-white to-surface'
           : 'border-border'
-      }`}
+        }`}
     >
       {/* Compact 16:9 Preview Stage */}
       <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-surface">
@@ -65,11 +64,10 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md ${statusStyles[product.statusType]}`}
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                product.statusType === 'active'
+              className={`h-1.5 w-1.5 rounded-full ${product.statusType === 'active'
                   ? 'bg-emerald-500 animate-pulse'
                   : 'bg-primary'
-              }`}
+                }`}
             />
             {product.status}
           </span>
