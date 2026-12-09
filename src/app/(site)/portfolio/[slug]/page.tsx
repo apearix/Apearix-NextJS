@@ -1,7 +1,11 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogShowClient from "./client";
-import { fetchBlogBySlug, fetchPublishedBlogs } from "@/lib/services/site/blogs";
+import {
+  getPortfolioProjectBySlug,
+  portfolioProjects,
+  toPortfolioDetailPost,
+} from "../portfolio-data";
 
 export const revalidate = 60;
 
@@ -25,25 +29,20 @@ function resolveOgImageUrl(coverImage?: string): string | null {
 }
 
 export async function generateStaticParams() {
-  try {
-    const { items } = await fetchPublishedBlogs();
-    return items
-      .map((post) => post.slug)
-      .filter(Boolean)
-      .map((slug) => ({ slug }));
-  } catch {
-    return [];
-  }
+  return portfolioProjects
+    .map((project) => project.slug)
+    .filter(Boolean)
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const post = await fetchBlogBySlug(decodedSlug);
+  const project = getPortfolioProjectBySlug(decodedSlug);
 
-  if (!post) {
+  if (!project) {
     return {
-      title: "Article Not Found",
+      title: "Project Not Found",
       robots: {
         index: false,
         follow: false,
@@ -51,19 +50,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const post = toPortfolioDetailPost(project);
   const resolvedTitle = post.seo.metaTitle
     ? /apearix/i.test(post.seo.metaTitle)
       ? { absolute: post.seo.metaTitle }
       : post.seo.metaTitle
-    : `${post.title} | Engineering Insights`;
+    : `${post.title} | Portfolio`;
   const metaDescription = post.seo.metaDescription || post.snippet;
-  const canonicalUrl = post.seo.canonicalUrl || `https://www.apearix.com/blogs/${post.slug}`;
+  const canonicalUrl = post.seo.canonicalUrl || `https://www.apearix.com/portfolio/${post.slug}`;
   const ogImageUrl = resolveOgImageUrl(post.coverImage);
 
   return {
     title: resolvedTitle,
     description: metaDescription,
-    keywords: [...post.tags, post.category, "Software Architecture", "Engineering"].filter(Boolean),
+    keywords: [...post.tags, post.category, project.industry, "Apearix Portfolio"].filter(Boolean),
     alternates: {
       canonical: canonicalUrl,
     },
@@ -72,9 +72,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: metaDescription,
       url: canonicalUrl,
       siteName: "Apearix",
-      type: "article",
-      ...(post.publishedAt ? { publishedTime: post.publishedAt } : {}),
-      authors: [post.author.name],
+      type: "website",
       ...(ogImageUrl
         ? {
             images: [
@@ -98,54 +96,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function BlogDetailPage({ params }: PageProps) {
+export default async function PortfolioDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
+  const project = getPortfolioProjectBySlug(decodedSlug);
 
-  const [post, { items: allBlogs }] = await Promise.all([
-    fetchBlogBySlug(decodedSlug),
-    fetchPublishedBlogs(),
-  ]);
-
-  if (!post) {
+  if (!project) {
     notFound();
   }
 
-  const otherPosts = allBlogs.filter(
-    (item) => item.slug !== post.slug && item.id !== post.id
-  );
-  const sameCategoryPosts = otherPosts.filter(
-    (item) => item.category === post.category
-  );
-  const fallbackPosts = otherPosts.filter(
-    (item) => item.category !== post.category
-  );
-  const relatedPosts = [...sameCategoryPosts, ...fallbackPosts].slice(0, 3);
-
-  const canonicalUrl = post.seo.canonicalUrl || `https://www.apearix.com/blogs/${post.slug}`;
+  const post = toPortfolioDetailPost(project);
+  const canonicalUrl = post.seo.canonicalUrl || `https://www.apearix.com/portfolio/${post.slug}`;
   const ogImageUrl = resolveOgImageUrl(post.coverImage);
 
-  const jsonLdArticle = {
+  const jsonLdProject = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${canonicalUrl}#article`,
-    headline: post.title,
-    description: post.seo.metaDescription || post.snippet,
+    "@type": "SoftwareApplication",
+    "@id": `${canonicalUrl}#project`,
+    name: project.title,
+    applicationCategory: project.category,
+    description: project.tagline,
     url: canonicalUrl,
     ...(ogImageUrl ? { image: ogImageUrl } : {}),
-    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
-    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-    },
     publisher: {
       "@id": "https://www.apearix.com/#organization",
       name: "Apearix",
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonicalUrl,
     },
   };
 
@@ -153,10 +128,10 @@ export default async function BlogDetailPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProject) }}
       />
       <main>
-        <BlogShowClient post={post} relatedPosts={relatedPosts} />
+        <BlogShowClient post={post} relatedPosts={[]} />
       </main>
     </>
   );

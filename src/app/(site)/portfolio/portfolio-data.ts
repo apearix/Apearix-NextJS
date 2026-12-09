@@ -1,4 +1,5 @@
 import type { ProjectItem } from "@/components/site/cards/ProjectCard";
+import type { BlogPost } from "@/lib/services/site/blogs";
 
 export type ExtendedProjectItem = ProjectItem & {
   projectType: "Client Project" | "Apearix Product";
@@ -31,7 +32,7 @@ export const portfolioProjects: ExtendedProjectItem[] = [
     category: "SaaS",
     industry: "FinTech & Accounting",
     thumbnail:
-      "https://www.apearix.com/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fdzay0a7sl%2Fimage%2Fupload%2Fv1795831599%2Fapearix%2Fblogs%2Fahfgz5eh5wjyzw3h7y3e.png&w=1200&q=75",
+      "https://res.cloudinary.com/dzay0a7sl/image/upload/v1795831599/apearix/blogs/ahfgz5eh5wjyzw3h7y3e.png",
     techStack: ["Next.js", "NestJS", "PostgreSQL", "Tailwind CSS"],
     impactMetric: "Instant ledger & reminders",
     status: "Live",
@@ -100,3 +101,78 @@ export const portfolioProjects: ExtendedProjectItem[] = [
     status: "Internal Product",
   },
 ];
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function getPortfolioProjectBySlug(
+  slug: string
+): ExtendedProjectItem | undefined {
+  return portfolioProjects.find((project) => project.slug === slug);
+}
+
+export function toPortfolioDetailPost(project: ExtendedProjectItem): BlogPost {
+  const safeTitle = escapeHtml(project.title);
+  const safeTagline = escapeHtml(project.tagline);
+  const safeIndustry = escapeHtml(project.industry);
+  const safeCategory = escapeHtml(project.category);
+  const safeType = escapeHtml(project.projectType);
+  const safeStatus = escapeHtml(project.status);
+  const techItems = project.techStack
+    .map((tech) => `<li><strong>${escapeHtml(tech)}</strong></li>`)
+    .join("");
+  const outcomeBlock = project.impactMetric
+    ? `<p><strong>Key Outcome:</strong> ${escapeHtml(project.impactMetric)}</p>`
+    : "";
+  const liveLinkBlock = project.liveUrl
+    ? `<p><a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit ${safeTitle}</a></p>`
+    : "";
+
+  return {
+    id: project.id,
+    slug: project.slug,
+    title: project.title,
+    snippet: project.tagline,
+    category: project.category,
+    categorySlug: project.category.toLowerCase().replace(/\s+/g, "-"),
+    date: project.status,
+    publishedAt: null,
+    updatedAt: null,
+    readTime: project.projectType,
+    contentHtml: `
+      <h2 id="overview">Project Overview</h2>
+      <p>${safeTagline}</p>
+      <p>Built as a <strong>${safeType}</strong> in the <strong>${safeIndustry}</strong> domain under the <strong>${safeCategory}</strong> category (current status: <strong>${safeStatus}</strong>).</p>
+      ${liveLinkBlock}
+      <h2 id="architecture">Technology Stack</h2>
+      <p>Core technologies powering ${safeTitle}:</p>
+      <ul>${techItems}</ul>
+      <h2 id="outcomes">Impact &amp; Delivery</h2>
+      ${outcomeBlock || `<p>${safeTitle} is engineered for reliability, speed, and clean user experience.</p>`}
+    `,
+    tocItems: [
+      { id: "overview", label: "Project Overview", level: 2 },
+      { id: "architecture", label: "Technology Stack", level: 2 },
+      { id: "outcomes", label: "Impact & Delivery", level: 2 },
+    ],
+    featured: false,
+    coverImage: project.thumbnail || "",
+    author: {
+      name: "Apearix Engineering",
+      role: `${project.projectType} • ${project.industry}`,
+      avatar: "",
+    },
+    tags: project.techStack,
+    seo: {
+      metaTitle: `${project.title} | Apearix Portfolio`,
+      metaDescription: project.tagline,
+      canonicalUrl: `https://www.apearix.com/portfolio/${project.slug}`,
+    },
+  };
+}
