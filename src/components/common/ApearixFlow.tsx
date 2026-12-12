@@ -41,13 +41,12 @@ interface PhaseConfig {
     nodes: NodeItem[];
 }
 
-
 const PHASES: PhaseConfig[] = [
     {
         key: 'websites',
         label: 'Websites',
         stack: 'Next.js · React · Tailwind · SEO',
-        summary: 'Fast, responsive business websites and web platforms built for clarity, trust, and conversions.',
+        summary: 'Fast, responsive business websites built for clarity, trust, and conversions.',
         icon: Globe,
         nodes: [
             { id: 'n1', label: 'CLEAN UI / UX', x: -86, y: -48, icon: LayoutTemplate },
@@ -60,7 +59,7 @@ const PHASES: PhaseConfig[] = [
         key: 'apps',
         label: 'Web & Apps',
         stack: 'Flutter · Kotlin · NestJS · PostgreSQL',
-        summary: 'Custom web applications and Android/iOS mobile apps engineered to run your daily operations smoothly.',
+        summary: 'Custom web and mobile apps engineered to run daily operations smoothly.',
         icon: Smartphone,
         nodes: [
             { id: 'n1', label: 'MOBILE & WEB', x: 0, y: -74, icon: Smartphone },
@@ -73,7 +72,7 @@ const PHASES: PhaseConfig[] = [
         key: 'ai',
         label: 'AI Integration',
         stack: 'Smart Chat · Search · AI Features',
-        summary: 'Practical AI features added directly into your websites and apps to assist users and save team hours.',
+        summary: 'Smart AI features built into products to save team hours.',
         icon: Cpu,
         nodes: [
             { id: 'n1', label: 'YOUR DATA', x: 0, y: -74, icon: FileSearch },
@@ -86,7 +85,7 @@ const PHASES: PhaseConfig[] = [
         key: 'automation',
         label: 'Automation',
         stack: 'WhatsApp · Lead Routing · Workflows',
-        summary: 'Automated workflows that handle follow-ups, form leads, notifications, and daily repetitive tasks.',
+        summary: 'Automated workflows handling follow-ups, form leads, notifications, and repetitive tasks.',
         icon: Bot,
         nodes: [
             { id: 'n1', label: 'NEW LEAD', x: -76, y: -54, icon: Zap },

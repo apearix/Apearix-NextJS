@@ -38,6 +38,11 @@ const navigation = {
   ],
   services: [
     {
+      name: "Explore Our Services",
+      href: "/services",
+      desc: "Discover our full range of services and technical expertise",
+    },
+    {
       name: "UI/UX Design",
       href: "/services/ui-ux-design",
       desc: "User research, wireframing & intuitive interface design",

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero"; 
 import { HowWeWork } from "@/components/sections/HowWeWork";
-import { TechStack } from "@/components/sections/TechStack";
+import { ProofStrip } from "@/components/sections/ProofStrip";
 import { WhyApearix } from "@/components/sections/WhyApearix";
 import { ApxFAQSection } from "@/components/sections/ApxFAQSection";
 import { CTASection } from "@/components/sections/CTASection";
@@ -111,7 +111,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProfessionalService) }} />
 
       <Hero />
-      {/* <TechStack /> */}
+      <ProofStrip />
       <WhatWeBuild />
       <CaseStudies />
       <WhyApearix />

@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowUpRight, Plus, Minus, FileQuestionIcon } from 'lucide-react';
+import { ArrowUpRight, Plus, Minus, FileQuestionIcon } from 'lucide-react';
 import Link from 'next/link';
 import { SectionHeader } from '../site/layout/SectionHeader';
 
@@ -111,7 +111,7 @@ export function ApxFAQSection() {
     return (
         <section
             id="faq"
-            className="relative overflow-hidden border-t border-border bg-linear-to-b from-surface to-white py-10 sm:py-16"
+            className="relative overflow-hidden bg-linear-to-b from-surface to-white py-10 sm:py-16"
         >
             <script
                 type="application/ld+json"

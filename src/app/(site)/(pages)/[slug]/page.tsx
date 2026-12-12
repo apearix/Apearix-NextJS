@@ -161,7 +161,7 @@ export default async function DynamicCustomPage({ params }: PageProps) {
   };
 
   const tocItems = page.content
-    ? Array.from(page.content.matchAll(/<h3[^>]*>(.*?)<\/h3>/gi)).map((match) => {
+    ? Array.from(page.content.matchAll(/<h2[^>]*>(.*?)<\/h2>/gi)).map((match) => {
       const rawText = decodeHtmlEntities(match[1]);
       return {
         id: slugify(rawText),
@@ -171,10 +171,10 @@ export default async function DynamicCustomPage({ params }: PageProps) {
     : [];
 
   const processedContent = page.content
-    ? page.content.replace(/<h3([^>]*)>(.*?)<\/h3>/gi, (_, attrs, inner) => {
+    ? page.content.replace(/<h2([^>]*)>(.*?)<\/h2>/gi, (_, attrs, inner) => {
       const plainText = decodeHtmlEntities(inner);
       const id = slugify(plainText);
-      return `<h3${attrs} id="${id}" class="scroll-mt-28">${inner}</h3>`;
+      return `<h2${attrs} id="${id}" class="scroll-mt-28">${inner}</h2>`;
     })
     : "";
 
@@ -235,7 +235,7 @@ export default async function DynamicCustomPage({ params }: PageProps) {
                 }
               >
                 <div
-                  className="prose prose-slate max-w-none leading-relaxed text-body prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-heading prose-h1:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h2:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-p:leading-relaxed prose-p:text-body prose-a:font-semibold prose-a:text-primary prose-a:underline hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:rounded prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:text-xs prose-code:text-primary prose-strong:font-semibold prose-strong:text-heading"
+                  className="prose prose-slate max-w-none leading-relaxed text-body prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-heading prose-h1:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h2:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-lg prose-p:leading-relaxed prose-p:text-body prose-a:font-semibold prose-a:text-primary prose-a:underline hover:prose-a:opacity-80 prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6 prose-li:my-1.5 prose-code:rounded prose-code:bg-primary-light prose-code:px-1.5 prose-code:py-0.5 prose-code:text-xs prose-code:text-primary prose-strong:font-semibold prose-strong:text-heading"
                   dangerouslySetInnerHTML={{
                     __html: processedContent || "<p>No content available.</p>",
                   }}

@@ -101,20 +101,25 @@ export function PageHeader({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           {/* Left Column */}
           <div className="lg:col-span-8 space-y-3">
-            {badge && (
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-border-accent/80 text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs transition-colors duration-300 hover:border-primary/40">
-                <Sun className="h-3.5 w-3.5 text-primary animate-spin [animation-duration:20s]" />
-                <span>{badge}</span>
-              </span>
-            )}
 
-            <h1 className="pb-1 text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[3.85rem] bg-linear-to-r from-heading via-primary to-[#7e4caf] bg-clip-text text-transparent text-balance">
-              {title}
-            </h1>
+            <div className="space-y-2">
+              <div className="space-y-1">
+                {badge && (
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-border-accent/80 text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs transition-colors duration-300 hover:border-primary/40">
+                    <Sun className="h-3.5 w-3.5 text-primary animate-spin [animation-duration:20s]" />
+                    <span>{badge}</span>
+                  </span>
+                )}
 
-            <p className="max-w-2xl text-base sm:text-lg text-body leading-relaxed">
-              {subtitle}
-            </p>
+                <h1 className="py-2 text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[3.85rem] bg-linear-to-r from-heading via-primary to-[#7e4caf] bg-clip-text text-transparent text-balance">
+                  {title}
+                </h1>
+              </div>
+
+              <p className="max-w-2xl text-base sm:text-lg text-body leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
 
             {breadcrumbs && (
               <nav aria-label="Breadcrumb" className="pt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">

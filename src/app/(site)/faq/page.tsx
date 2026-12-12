@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { PageHeader } from "@/components/site/layout/PageHeader"; 
+import { PageHeader } from "@/components/site/layout/PageHeader";
 import ApxFAQSection from "@/components/sections/ApxFAQSection";
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     site: "@apearix",
     creator: "@apearix",
   },
-}; 
+};
 
 // const jsonLdFaq = {
 //   "@context": "https://schema.org",
@@ -63,12 +63,8 @@ export default function FAQPage() {
           breadcrumbs={[{ label: "Resources", href: "/resources/faq" }, { label: "FAQ", href: "/resources/faq" }]}
         />
 
-        <section className="py-20 md:py-28 bg-white border-b border-border">
-          <div className="container max-w-7xl mx-auto px-6"> 
-            <ApxFAQSection />
-          </div>
-        </section>
 
+        <ApxFAQSection />
         {/* <CTASection title="Have a question not answered here?" subtitle="Contact our engineering team directly and we will answer all your technical questions." ctaText="Contact Us" /> */}
       </main>
     </>

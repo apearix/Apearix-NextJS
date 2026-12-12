@@ -344,7 +344,7 @@ export function AboutProof() {
               </span>
 
               <Link
-                href="/services"
+                href="#process"
                 className="group inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary/20 transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-md hover:shadow-primary/25 active:translate-y-0"
               >
                 <span>Explore how we work</span>
