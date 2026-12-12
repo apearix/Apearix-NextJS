@@ -1,58 +1,19 @@
-'use client';
-
 import { Cpu } from 'lucide-react';
 import { SectionHeader } from '@/components/site/layout/SectionHeader';
-import { ProductCard, type ProductItem } from '@/components/site/cards/ProductCard';
+import { ProjectCard } from '@/components/site/cards/ProjectCard';
+import { getSiteProjects } from '@/lib/services/site/projects';
+import { portfolioProjects } from '@/app/(site)/portfolio/portfolio-data';
 
-const products: ProductItem[] = [
-  {
-    title: 'SmartTabs',
-    category: 'Browser Workspace OS',
-    tagline: 'Browser Workspace Operating System',
-    description:
-      'A revolutionary workspace operating system for Chrome that transforms chaotic browsing into structured, lightning-fast productivity spaces.',
-    status: 'Live on Web Store',
-    statusType: 'active',
-    technologies: ['Chrome Extension', 'Manifest V3', 'React', 'Zustand'],
-    href: '#smarttabs',
-    ctaLabel: 'Explore SmartTabs Workspace',
-    featured: true,
-    image: '/products/smarttabs.png',
-    imageAlt: 'SmartTabs Chrome Extension Workspace UI',
-  },
-  {
-    title: 'ApxBill',
-    category: 'Billing & Invoicing',
-    tagline: 'Simple, powerful billing and invoicing for modern businesses.',
-    description:
-      'Automate recurring subscriptions, generate clean PDF invoices, and track revenue health with an uncompromising user interface.',
-    status: 'Early Access',
-    statusType: 'building',
-    technologies: ['Next.js 14', 'Stripe API', 'Tailwind', 'PostgreSQL'],
-    href: '#apxbill',
-    ctaLabel: 'Explore ApxBill Platform',
-    featured: false,
-    image: '/images/products/apxbill.png',
-    imageAlt: 'ApxBill Billing and Invoicing Dashboard',
-  },
-  {
-    title: 'Apearix Labs',
-    category: 'Experimental Tech',
-    tagline: 'Next-gen AI modules and developer utilities.',
-    description:
-      'An incubation ground for experimental SaaS products, AI workflows, and developer tools built to push the limits of modern software.',
-    status: 'In Development',
-    statusType: 'soon',
-    technologies: ['AI Agents', 'OpenAI', 'Python', 'TypeScript'],
-    href: '#apearix-labs',
-    ctaLabel: 'Explore Apearix Labs',
-    featured: false,
-    image: '/images/products/apearix-labs.png',
-    imageAlt: 'Apearix Labs AI Sandbox Interface',
-  },
-];
+export async function CaseStudies() {
+  const apiProjects = await getSiteProjects();
+  const allProjects = apiProjects.length > 0 ? apiProjects : portfolioProjects;
+  const apearixProducts = allProjects.filter(
+    (project) => project.projectType === 'Apearix Product'
+  );
+  const featuredProjects = (
+    apearixProducts.length > 0 ? apearixProducts : allProjects
+  ).slice(0, 3);
 
-export function CaseStudies() {
   return (
     <section
       id="products"
@@ -71,14 +32,16 @@ export function CaseStudies() {
         <SectionHeader
           badge="Featured Products"
           badgeIcon={Cpu}
-          title="Software Built "
+          title="Software Built"
           titleHighlight="Inside Apearix Labs."
           subtitle="As a key Apearix differentiator, we don't just build client software we incubate high-performance proprietary tools designed to redefine digital workflows."
+          cta="View All"
+          link="/portfolio?project_type=1"
         />
 
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {products.map((product, index) => (
-            <ProductCard key={product.title} product={product} index={index} />
+          {featuredProjects.map((product) => (
+            <ProjectCard key={product.id} project={product} />
           ))}
         </div>
       </div>

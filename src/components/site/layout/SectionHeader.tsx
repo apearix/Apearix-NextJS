@@ -1,12 +1,16 @@
-import { type LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import type { ComponentType } from "react";
 
 interface SectionHeaderProps {
     badge?: string;
-    badgeIcon?: LucideIcon | React.ComponentType<{ className?: string }>;
+    badgeIcon?: LucideIcon | ComponentType<{ className?: string }>;
     title: string;
     titleHighlight?: string;
-    subtitle: string;
+    subtitle?: string;
     className?: string;
+    cta?: string;
+    link?: string;
 }
 
 export function SectionHeader({
@@ -16,9 +20,12 @@ export function SectionHeader({
     titleHighlight,
     subtitle,
     className,
+    cta,
+    link,
 }: SectionHeaderProps) {
+
     return (
-        <div className={`justify-between mb-8 gap-6 space-y-3 ${className || ''}`}>
+        <div className={`relative mb-8 gap-6 space-y-3 ${className || ''}`}>
             <div className="max-w-4xl space-y-3">
                 {badge && (
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs">
@@ -37,13 +44,26 @@ export function SectionHeader({
                         </>
                     )}
                 </h2>
+
+                {subtitle && (
+                    <p className="max-w-4xl text-base leading-relaxed text-body sm:text-lg">
+                        {subtitle}
+                    </p>
+                )}
             </div>
 
-            {subtitle && (
-                <p className="max-w-4xl text-base leading-relaxed text-body sm:text-lg">
-                    {subtitle}
-                </p>
+            {cta && link && (
+                <div className="shrink-0">
+                    <Link
+                        href={link}
+                        className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-primary/90 active:scale-[0.98]"
+                    >
+                        <span>{cta}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                </div>
             )}
+
         </div>
     );
 }
