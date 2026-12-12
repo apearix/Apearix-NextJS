@@ -18,6 +18,7 @@ export function ContactSection() {
         service: '',
         budget: '',
         message: '',
+        website: '',
     });
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
     const [statusMessage, setStatusMessage] = useState('');
@@ -35,11 +36,14 @@ export function ContactSection() {
         setStatusMessage('');
 
         try {
-            // Apna API route yahan connect karein (e.g., '/api/contact')
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    source_page:
+                        typeof window !== 'undefined' ? window.location.pathname : '/contact',
+                }),
             });
 
             if (!response.ok) throw new Error('Failed to send inquiry');
@@ -53,6 +57,7 @@ export function ContactSection() {
                 service: '',
                 budget: '',
                 message: '',
+                website: '',
             });
         } catch {
             setStatus('error');
@@ -130,6 +135,17 @@ export function ContactSection() {
                             </div>
 
                             <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+                                {/* Invisible honeypot field for bot filtering */}
+                                <input
+                                    type="text"
+                                    name="website"
+                                    value={formData.website}
+                                    onChange={handleChange}
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    className="hidden"
+                                />
                                 <div>
                                     <label htmlFor="fullName" className="block text-heading">
                                         Full Name <span className="text-red-500">*</span>

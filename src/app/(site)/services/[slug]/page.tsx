@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICES_DATA } from "../data";
+import { getSiteServiceBySlug, getSiteServices } from "@/lib/services/site/services";
 import { ServiceDetailPage } from "@/components/site/services/ServiceDetailPage";
+
+export const revalidate = 60;
 
 type ServiceRouteParams = { slug: string };
 
-export function generateStaticParams() {
-  return SERVICES_DATA.map((service) => ({ slug: service.slug }));
+export async function generateStaticParams() {
+  const apiServices = await getSiteServices();
+  const source = apiServices.length > 0 ? apiServices : SERVICES_DATA;
+  return source.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<ServiceRouteParams> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = SERVICES_DATA.find((item) => item.slug === slug);
+  const service =
+    (await getSiteServiceBySlug(slug)) ??
+    SERVICES_DATA.find((item) => item.slug === slug);
 
   if (!service) return { title: "Service not found | Apearix" };
 
@@ -33,7 +40,9 @@ export async function generateMetadata({ params }: { params: Promise<ServiceRout
 
 export default async function ServicePage({ params }: { params: Promise<ServiceRouteParams> }) {
   const { slug } = await params;
-  const service = SERVICES_DATA.find((item) => item.slug === slug);
+  const service =
+    (await getSiteServiceBySlug(slug)) ??
+    SERVICES_DATA.find((item) => item.slug === slug);
 
   if (!service) notFound();
 

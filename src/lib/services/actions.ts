@@ -14,6 +14,24 @@ export async function revalidateBlogsCache(slug?: string) {
   revalidatePath("/blogs/[slug]", "page");
 }
 
+export async function revalidateProjectsCache(slug?: string) {
+  updateTag("projects");
+  if (slug?.trim()) {
+    updateTag(`project-${slug.trim()}`);
+  }
+  revalidatePath("/portfolio");
+  revalidatePath("/portfolio/[slug]", "page");
+}
+
+export async function revalidateServicesCache(slug?: string) {
+  updateTag("services");
+  if (slug?.trim()) {
+    updateTag(`service-${slug.trim()}`);
+  }
+  revalidatePath("/services");
+  revalidatePath("/services/[slug]", "page");
+}
+
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete("access_token");

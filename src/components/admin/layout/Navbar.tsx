@@ -61,9 +61,9 @@ const navigation = {
 
   business: [
     {
-      name: "Products",
-      href: "/admin/products",
-      desc: "Manage product catalog, inventory & details",
+      name: "Projects",
+      href: "/admin/projects",
+      desc: "Manage Apearix products & client projects",
     },
     {
       name: "Services",
@@ -95,6 +95,11 @@ const navigation = {
       name: "FAQs",
       href: "/admin/faqs",
       desc: "Manage frequently asked questions & answers",
+    },
+    {
+      name: "Leads",
+      href: "/admin/leads",
+      desc: "Manage potential customer leads & inquiries",
     },
   ],
 

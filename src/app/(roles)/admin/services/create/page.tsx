@@ -22,7 +22,12 @@ import {
   Server,
 } from "lucide-react";
 import { toast } from "sonner";
-import { createServiceSchema, type CreateServiceInput } from "@/schemas/service.schema";
+import {
+  createServiceSchema,
+  SERVICE_ICON_OPTIONS,
+  type CreateServiceInput,
+} from "@/schemas/service.schema";
+import { ServiceMetadataFields } from "@/components/admin/services/ServiceMetadataFields";
 import { store, fetchServiceCategories, uploadServiceImage } from "@/lib/services/admin/services";
 import TiptapEditor from "@/components/common/text-editor/TiptapEditor";
 import SEOSection from "@/components/admin/common/SEOSection";
@@ -43,18 +48,7 @@ function generateSlug(text: string): string {
   return slug;
 }
 
-const COMMON_ICONS = [
-  "layout",
-  "code",
-  "shield",
-  "cpu",
-  "smartphone",
-  "cloud",
-  "database",
-  "zap",
-  "sparkles",
-  "server",
-];
+const COMMON_ICONS = SERVICE_ICON_OPTIONS;
 
 export default function CreateServicePage() {
   const router = useRouter();
@@ -78,10 +72,20 @@ export default function CreateServicePage() {
       slug: "",
       is_manual_slug: false,
       category_id: "",
-      icon: "layout",
+      badge: "",
+      tagline: "",
+      icon: "Layers",
       featured_image: "",
+      featured: false,
       excerpt: "",
       description: "",
+      metrics_stat: "",
+      metrics_label: "",
+      deliverables: [],
+      sub_capabilities: [],
+      tech_stack: [],
+      process: [],
+      faqs: [],
       order: 0,
       is_active: true,
       seo: {
@@ -154,7 +158,7 @@ export default function CreateServicePage() {
   };
 
   return (
-    <main className="max-w-7xl mx-auto pb-16">
+    <main>
       <PageHeader
         title="Create Service"
         subtitle="Add a new service offering to your agency catalog."
@@ -269,6 +273,12 @@ export default function CreateServicePage() {
             </div>
           </SectionCard>
 
+          <ServiceMetadataFields
+            register={register}
+            watch={watch}
+            setValue={setValue}
+          />
+
           {/* Description Editor */}
           <SectionCard
             title="Service Description & Details"
@@ -379,6 +389,33 @@ export default function CreateServicePage() {
                 </div>
                 <Controller
                   name="is_active"
+                  control={control}
+                  render={({ field }) => (
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={field.value}
+                      onClick={() => field.onChange(!field.value)}
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${field.value ? "bg-primary" : "bg-slate-300"
+                        }`}
+                    >
+                      <span
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${field.value ? "translate-x-5" : "translate-x-0"
+                          }`}
+                      />
+                    </button>
+                  )}
+                />
+              </div>
+
+              {/* Featured Toggle Switch */}
+              <div className="pt-3 border-t border-border flex items-center justify-between">
+                <div>
+                  <span className="text-sm font-medium text-heading block">Featured Service</span>
+                  <span className="text-xs text-muted">Highlight on services showcase</span>
+                </div>
+                <Controller
+                  name="featured"
                   control={control}
                   render={({ field }) => (
                     <button

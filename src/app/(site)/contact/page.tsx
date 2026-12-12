@@ -1,6 +1,5 @@
 import { Metadata } from "next";
-import { PageHeader } from "@/components/site/layout/PageHeader";
-import { Mail, Phone, MapPin, Send, MessageSquare } from "lucide-react";
+import { PageHeader } from "@/components/site/layout/PageHeader"; 
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {

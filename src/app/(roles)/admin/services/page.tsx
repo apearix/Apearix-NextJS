@@ -81,16 +81,67 @@ const SAMPLE_SERVICE_IMPORT = [
     title: "AI Automation & Systems Engineering",
     slug: "ai-automation-systems-engineering",
     is_manual_slug: false,
-    icon: "sparkles",
-    excerpt: "Custom LLM agents, automated workflow pipelines, and enterprise AI integrations.",
-    description: "Detailed end-to-end autonomous agent architectures and production deployments.",
+    badge: "Enterprise AI • 2–4 Weeks",
+    tagline:
+      "Autonomous AI agents, RAG pipelines, and workflow automation built for production reliability.",
+    icon: "Sparkles",
+    featured_image: "",
+    featured: true,
+    excerpt:
+      "Custom LLM agents, automated workflow pipelines, and enterprise AI integrations.",
+    description:
+      "<p>Detailed end-to-end autonomous agent architectures and production deployments tailored for enterprise operations.</p>",
+    metrics_stat: "80% Faster",
+    metrics_label: "Workflow Execution Time",
+    deliverables: [
+      "Custom Multi-Agent Orchestration & Tool Calling",
+      "Vector Search & RAG Knowledge Base Pipeline",
+      "Human-in-the-Loop Approval & Guardrails",
+      "Production Telemetry, Logging & Cost Controls",
+    ],
+    sub_capabilities: [
+      {
+        title: "Autonomous Workflow Agents",
+        description:
+          "Deterministic agent pipelines connected to your CRM, ERP, and internal APIs.",
+      },
+      {
+        title: "Enterprise RAG Systems",
+        description:
+          "Citation-backed semantic search across PDFs, databases, and internal docs.",
+      },
+    ],
+    tech_stack: ["Next.js", "NestJS", "Python", "PostgreSQL", "OpenAI"],
+    process: [
+      {
+        step: "01",
+        title: "Workflow Audit",
+        description:
+          "Identify high-ROI automation bottlenecks and data boundaries.",
+      },
+      {
+        step: "02",
+        title: "Agent Architecture & Evals",
+        description:
+          "Build typed tool contracts, prompt suites, and accuracy benchmarks.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do you prevent AI hallucinations in production?",
+        answer:
+          "We enforce structured outputs, retrieval grounding, and automated evaluation gates.",
+      },
+    ],
     category_id: "",
     order: 1,
     is_active: true,
     seo: {
-      meta_title: "AI Automation & Systems Engineering",
-      meta_description: "Custom LLM agents and enterprise AI integrations.",
-      canonical_url: "https://apearix.com/services/ai-automation-systems-engineering",
+      meta_title: "AI Automation & Systems Engineering | Apearix",
+      meta_description:
+        "Custom LLM agents, RAG pipelines, and enterprise AI integrations.",
+      canonical_url:
+        "https://apearix.com/services/ai-automation-systems-engineering",
     },
   },
 ];
@@ -243,15 +294,8 @@ export default function AdminServicesPage() {
   };
 
   const updateSingleStatus = async (id: string, isActive: boolean) => {
-    const item = services.find((s) => s.id === id);
-    if (!item) return;
     try {
-      await updateServiceApi(id, {
-        id,
-        title: item.title,
-        slug: item.slug,
-        is_active: isActive,
-      });
+      await updateServiceApi(id, { is_active: isActive });
       showToast(`Service status updated to ${isActive ? "Active" : "Inactive"}`);
       await loadServices();
     } catch (error: any) {
@@ -263,15 +307,26 @@ export default function AdminServicesPage() {
     const item = services.find((s) => s.id === id);
     if (!item) return;
     try {
+      const uniqueSuffix = Date.now().toString().slice(-4);
       await createServiceApi({
         title: `${item.title} (Copy)`,
-        slug: `${item.slug}-copy`,
+        slug: `${item.slug}-copy-${uniqueSuffix}`,
         is_manual_slug: true,
         category_id: item.category_id || "",
-        icon: item.icon || "layout",
+        badge: item.badge || "",
+        tagline: item.tagline || "",
+        icon: item.icon || "Layers",
         featured_image: item.featured_image || "",
+        featured: false,
         excerpt: item.excerpt || "",
         description: item.description || "",
+        metrics_stat: item.metrics_stat || "",
+        metrics_label: item.metrics_label || "",
+        deliverables: item.deliverables || [],
+        sub_capabilities: item.sub_capabilities || [],
+        tech_stack: item.tech_stack || [],
+        process: item.process || [],
+        faqs: item.faqs || [],
         order: (item.order ?? 0) + 1,
         is_active: false,
         seo: item.seo,
@@ -370,10 +425,20 @@ export default function AdminServicesPage() {
       slug: slug || "untitled-service",
       is_manual_slug: item.is_manual_slug !== undefined ? Boolean(item.is_manual_slug) : true,
       category_id: item.category_id || "",
-      icon: item.icon || "layout",
+      badge: item.badge || "",
+      tagline: item.tagline || "",
+      icon: item.icon || "Layers",
       featured_image: item.featured_image || "",
+      featured: Boolean(item.featured),
       excerpt: item.excerpt || "",
       description: item.description || "",
+      metrics_stat: item.metrics_stat || "",
+      metrics_label: item.metrics_label || "",
+      deliverables: Array.isArray(item.deliverables) ? item.deliverables : [],
+      sub_capabilities: Array.isArray(item.sub_capabilities) ? item.sub_capabilities : [],
+      tech_stack: Array.isArray(item.tech_stack) ? item.tech_stack : [],
+      process: Array.isArray(item.process) ? item.process : [],
+      faqs: Array.isArray(item.faqs) ? item.faqs : [],
       order: item.order !== undefined ? Number(item.order) : 0,
       is_active: item.is_active !== undefined ? Boolean(item.is_active) : true,
       seo: {
@@ -397,10 +462,20 @@ export default function AdminServicesPage() {
         slug: service.slug,
         is_manual_slug: service.is_manual_slug,
         category_id: service.category_id || "",
-        icon: service.icon || "layout",
+        badge: service.badge || "",
+        tagline: service.tagline || "",
+        icon: service.icon || "Layers",
         featured_image: service.featured_image || "",
+        featured: Boolean(service.featured),
         excerpt: service.excerpt || "",
         description: service.description || "",
+        metrics_stat: service.metrics_stat || "",
+        metrics_label: service.metrics_label || "",
+        deliverables: service.deliverables || [],
+        sub_capabilities: service.sub_capabilities || [],
+        tech_stack: service.tech_stack || [],
+        process: service.process || [],
+        faqs: service.faqs || [],
         order: service.order ?? 0,
         is_active: service.is_active !== undefined ? service.is_active : true,
         seo: service.seo,

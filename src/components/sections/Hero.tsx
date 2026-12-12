@@ -1,127 +1,137 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Blocks } from 'lucide-react';
 import Link from 'next/link';
 import ApearixFlow from '@/components/common/ApearixFlow';
-import { useEffect, useState } from 'react';
+import React, { useRef } from 'react';
 
 export function Hero() {
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(mediaQuery.matches);
-    update();
-    mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
-  }, []);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
 
   return (
-    <section className="relative w-full sm:min-h-screen overflow-hidden bg-white flex items-center pt-30 pb-10 sm:pt-28 sm:pb-20 lg:pt-20 lg:pb-16">
+    <section
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      className="group/hero relative w-full min-h-screen overflow-hidden bg-background flex items-center pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-24 lg:pb-20 border-b border-border-subtle"
+    >
 
-      {/* Technical Grid */}
-      <div aria-hidden="true"
-        className="absolute inset-0 z-0 pointer-events-none opacity-[0.035]"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-size-[16px_16px] mask-[radial-gradient(ellipse_75%_65%_at_50%_35%,#000_45%,transparent_100%)] opacity-55"
+      />
+
+      {/* 2. Interactive Cursor-Following Purple Matrix Highlight (Exact PageHeader pattern) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100 bg-[radial-gradient(#6D28F5_1.2px,transparent_1.2px)] bg-size-[16px_16px]"
         style={{
-          backgroundImage:
-            'linear-gradient(#111827 1px, transparent 1px), linear-gradient(90deg, #111827 1px, transparent 1px)',
-          backgroundSize: '2px 2px',
-        }} />
-
-      {/* Ambient Purple Glow - Top Right */}
-      <div aria-hidden="true"
-        className="absolute -top-40 -right-45 sm:-right-30 lg:-right-20 w-105 h-105 sm:w-155 sm:h-155 lg:w-190 lg:h-190 rounded-full bg-[radial-gradient(circle_at_center,rgba(109,40,245,0.10)_0%,rgba(109,40,245,0.04)_35%,transparent_70%)] blur-3xl pointer-events-none"
+          WebkitMaskImage:
+            'radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #000 0%, transparent 100%)',
+          maskImage:
+            'radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), #000 0%, transparent 100%)',
+        }}
       />
 
-      {/* Ambient Purple Glow - Bottom Left */}
-      <div aria-hidden="true"
-        className="absolute -bottom-55 -left-55 w-105 h-105 rounded-full bg-[radial-gradient(circle_at_center,rgba(109,40,245,0.06)_0%,transparent_70%)] blur-3xl pointer-events-none"
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6  2xl:px-0 ">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-6">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 2xl:px-0">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
 
           {/* =========================
               LEFT — HERO CONTENT
           ========================== */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col items-start text-left"
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left"
           >
-            {/* Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center rounded-full border border-[#6D28F5]/10 bg-[#f7f4ff] px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#6D28F5] mb-5 sm:mb-4"
-            >
-              Software · AI · SaaS · Automation
-            </motion.div>
 
+
+            <span className="group mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase text-heading shadow-2xs transition-colors hover:border-primary/40">
+              <Blocks className="h-4 w-4 text-primary transition-transform duration-300 group-hover:scale-110" />
+              <span>Websites · Web & Mobile Apps</span>
+            </span>
             {/* Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-4xl text-[2.7rem] leading-[1.04]  text-heading sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5rem]"
+              transition={{ duration: 0.75, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[2.65rem] font-extrabold tracking-[-0.03em] leading-[1.05] text-heading sm:text-6xl lg:text-[4.15rem] xl:text-[4.65rem]"
             >
               We Engineer Software{' '}
-              <span className="block">
+              <span className="block mt-1">
                 for{' '}
-                <span className="bg-linear-to-r from-[#6D28F5] to-[#A855F7] bg-clip-text text-transparent">
-                  What’s Next.
+                <span className="relative inline-block">
+                  <span className="bg-linear-to-r from-[#6D28F5] via-[#8B5CF6] to-[#5B21E6] bg-clip-text text-transparent">
+                    What’s Next.
+                  </span>
                 </span>
               </span>
             </motion.h1>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-xl text-[15px] leading-7 text-muted sm:mt-6 sm:text-lg sm:leading-8"
+              transition={{ duration: 0.75, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-xl text-[15px] leading-7 text-body sm:text-[17px] sm:leading-8"
             >
-              We engineer intelligent AI products, scalable SaaS platforms, and modern digital systems empowering businesses to accelerate growth and build the future.
+              We design and build fast websites, custom web platforms, and mobile apps for growing businesses, with practical AI features that save time and simplify daily work.
             </motion.p>
 
             {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row"
+              transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row"
             >
               {/* Primary CTA */}
               <Link
-                href="#WhatWeDo"
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(109,40,245,0.20)] transition-all duration-300 hover:bg-[#5B21E6] hover:shadow-[0_10px_30px_rgba(109,40,245,0.28)] active:scale-[0.98] sm:w-auto"
+                href="/contact"
+                className="group relative inline-flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-primary px-7 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(109,40,245,0.24)] transition-all duration-300 hover:bg-primary-hover hover:shadow-[0_14px_34px_rgba(109,40,245,0.34)] active:scale-[0.98] sm:w-auto"
               >
-                <span>Explore Apearix</span>
-                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
+                <span>Let’s Build Something</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
 
               {/* Secondary CTA */}
               <Link
-                href="/contact"
-                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border   bg-white px-7 text-sm font-semibold text-heading transition-all duration-300 border-[#D8CCFA] hover:bg-[#FAF9FF] active:scale-[0.98] sm:w-auto"
+                href="#WhatWeDo"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-border-accent bg-white/90 backdrop-blur-xs px-7 text-sm font-medium text-heading transition-all duration-300 hover:border-primary/40 hover:bg-primary-light/50 active:scale-[0.98] sm:w-auto"
               >
-                Build with Apearix
-                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <span>
+                  Explore Our Work
+                </span>
+                <ArrowDown className="h-4 w-4 text-muted transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-primary" />
               </Link>
-            </motion.div>
 
+            </motion.div>
 
           </motion.div>
 
           {/* =========================
-              RIGHT — Apearix Flow
+              RIGHT — INTERACTIVE APEARIX SYSTEM STAGE
           ========================== */}
-          {isDesktop && <ApearixFlow />}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 xl:col-span-6 w-full"
+          >
+            <ApearixFlow />
+          </motion.div>
+
         </div>
       </div>
     </section>
   );
 }
-

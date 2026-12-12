@@ -1,7 +1,10 @@
 import { Metadata } from "next";
 import { PageHeader } from "@/components/site/layout/PageHeader";
+import { getSiteProjects } from "@/lib/services/site/projects";
 import { portfolioProjects } from "./portfolio-data";
 import { PortfolioClient } from "./PortfolioClient";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Software Portfolio & Projects | Web, SaaS & AI",
@@ -36,30 +39,33 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLdPortfolio = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": "https://www.apearix.com/work/portfolio/#webpage",
-  name: "Apearix Projects & Products Portfolio",
-  url: "https://www.apearix.com/work/portfolio",
-  description:
-    "Selected client software projects, mobile applications, browser extensions, and Apearix Labs products.",
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: portfolioProjects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "SoftwareApplication",
-        name: project.title,
-        applicationCategory: project.category,
-        description: project.tagline,
-      },
-    })),
-  },
-};
+export default async function PortfolioPage() {
+  const apiProjects = await getSiteProjects();
+  const projects = apiProjects.length > 0 ? apiProjects : portfolioProjects;
 
-export default function PortfolioPage() {
+  const jsonLdPortfolio = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.apearix.com/work/portfolio/#webpage",
+    name: "Apearix Projects & Products Portfolio",
+    url: "https://www.apearix.com/work/portfolio",
+    description:
+      "Selected client software projects, mobile applications, browser extensions, and Apearix Labs products.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "SoftwareApplication",
+          name: project.title,
+          applicationCategory: project.category,
+          description: project.tagline,
+        },
+      })),
+    },
+  };
+
   return (
     <>
       <script
@@ -79,7 +85,7 @@ export default function PortfolioPage() {
           ]}
         />
 
-        <PortfolioClient initialProjects={portfolioProjects} />
+        <PortfolioClient initialProjects={projects} />
       </main>
     </>
   );

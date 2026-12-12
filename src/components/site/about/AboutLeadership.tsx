@@ -29,7 +29,7 @@ export function AboutLeadership() {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-footer/70 via-transparent to-primary/10" />
                 <span className="absolute bottom-6 left-6 rounded-full border border-white/40 bg-white/95 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm backdrop-blur-md">
-                  Founder &amp; CEO
+                  Founder &amp; Lead Engineer
                 </span>
 
               </div>
@@ -43,7 +43,7 @@ export function AboutLeadership() {
                   Dharmendra Barman
                 </h3>
                 <p className="mt-2 text-sm sm:text-base font-semibold text-primary">
-                  Founder &amp; Chief Executive Officer
+                  Founder &amp; Lead Engineer
                 </p>
 
                 <p className="mt-6 text-base leading-relaxed text-body sm:text-lg">
@@ -62,17 +62,20 @@ export function AboutLeadership() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
-                    Software Development
-
-                  </span>
-                  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
-                    Product Engineering
-                  </span>
-
-                  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
-                    AI & SaaS
-                  </span>
+                <div className="flex flex-wrap gap-2">
+  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
+    Full-Stack Web
+  </span>
+  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
+    Mobile Apps
+  </span>
+  {/* <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
+    AI &amp; Automation
+  </span> */}
+  <span className="rounded-full border border-border-accent bg-primary-light px-3.5 py-1.5 text-xs font-semibold text-primary">
+    UI/UX Design Systems
+  </span>
+</div>
                 </div>
 
 

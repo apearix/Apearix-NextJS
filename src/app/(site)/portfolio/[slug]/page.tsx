@@ -2,9 +2,13 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogShowClient from "./client";
 import {
+  getSiteProjectBySlug,
+  getSiteProjects,
+  toPortfolioDetailPost,
+} from "@/lib/services/site/projects";
+import {
   getPortfolioProjectBySlug,
   portfolioProjects,
-  toPortfolioDetailPost,
 } from "../portfolio-data";
 
 export const revalidate = 60;
@@ -29,7 +33,9 @@ function resolveOgImageUrl(coverImage?: string): string | null {
 }
 
 export async function generateStaticParams() {
-  return portfolioProjects
+  const apiProjects = await getSiteProjects();
+  const source = apiProjects.length > 0 ? apiProjects : portfolioProjects;
+  return source
     .map((project) => project.slug)
     .filter(Boolean)
     .map((slug) => ({ slug }));
@@ -38,7 +44,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const project = getPortfolioProjectBySlug(decodedSlug);
+  const project =
+    (await getSiteProjectBySlug(decodedSlug)) ??
+    getPortfolioProjectBySlug(decodedSlug);
 
   if (!project) {
     return {
@@ -99,7 +107,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function PortfolioDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const project = getPortfolioProjectBySlug(decodedSlug);
+  const project =
+    (await getSiteProjectBySlug(decodedSlug)) ??
+    getPortfolioProjectBySlug(decodedSlug);
 
   if (!project) {
     notFound();

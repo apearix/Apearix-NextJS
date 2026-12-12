@@ -3,12 +3,9 @@ import Link from "next/link";
 import { PageHeader } from "@/components/site/layout/PageHeader";
 import { CTASection } from "@/components/sections/CTASection";
 import { SERVICES_DATA, SERVICE_HIGHLIGHT_METRICS } from "./data";
-import {
-    Puzzle,
-    Cpu,
-    ShieldCheck,
-} from "lucide-react";
+import { getSiteServices } from "@/lib/services/site/services";
 
+export const revalidate = 60;
 import {
     Sparkles,
     Cloud,
@@ -64,35 +61,38 @@ const iconMap = {
     Code2,
 };
 
-const jsonLdServices = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": "https://www.apearix.com/services/#webpage",
-    name: "Apearix Engineering & AI Services",
-    url: "https://www.apearix.com/services",
-    provider: {
-        "@type": "Organization",
-        name: "Apearix",
-        url: "https://www.apearix.com",
-    },
-    description:
-        "Full-lifecycle software engineering, custom SaaS architecture, AI agent systems, and cross-platform mobile applications.",
-    hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Software & AI Engineering Services",
-        itemListElement: SERVICES_DATA.map((service, index) => ({
-            "@type": "Offer",
-            position: index + 1,
-            itemOffered: {
-                "@type": "Service",
-                name: service.title,
-                description: service.shortDescription,
-            },
-        })),
-    },
-};
+export default async function ServicesPage() {
+    const apiServices = await getSiteServices();
+    const servicesList = apiServices.length > 0 ? apiServices : SERVICES_DATA;
 
-export default function ServicesPage() {
+    const jsonLdServices = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": "https://www.apearix.com/services/#webpage",
+        name: "Apearix Engineering & AI Services",
+        url: "https://www.apearix.com/services",
+        provider: {
+            "@type": "Organization",
+            name: "Apearix",
+            url: "https://www.apearix.com",
+        },
+        description:
+            "Full-lifecycle software engineering, custom SaaS architecture, AI agent systems, and cross-platform mobile applications.",
+        hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Software & AI Engineering Services",
+            itemListElement: servicesList.map((service, index) => ({
+                "@type": "Offer",
+                position: index + 1,
+                itemOffered: {
+                    "@type": "Service",
+                    name: service.title,
+                    description: service.shortDescription,
+                },
+            })),
+        },
+    };
+
     return (
         <>
             <script
@@ -141,7 +141,7 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                            {SERVICES_DATA.map((service) => {
+                            {servicesList.map((service) => {
                                 const IconComponent = iconMap[service.iconName] || Layers;
 
                                 return (
@@ -283,7 +283,7 @@ export default function ServicesPage() {
                 </section>
 
                 {/* ----------------- CALL TO ACTION ----------------- */}
-
+                <CTASection />
             </main>
         </>
     );

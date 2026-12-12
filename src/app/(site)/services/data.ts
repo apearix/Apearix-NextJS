@@ -12,12 +12,12 @@ export interface ServiceFAQ {
 export interface ServiceOffering {
   id: string;
   slug:
-    | "ai-automation"
-    | "cloud-devops"
-    | "mobile-app-development"
-    | "saas-development"
-    | "ui-ux-design"
-    | "web-development";
+  | "ai-automation"
+  | "cloud-devops"
+  | "mobile-app-development"
+  | "saas-development"
+  | "ui-ux-design"
+  | "web-development";
   title: string;
   badge: string;
   tagline: string;
@@ -42,404 +42,382 @@ export interface ServiceOffering {
 
 export const SERVICES_DATA: ServiceOffering[] = [
   {
-    id: "srv-ai-automation",
-    slug: "ai-automation",
-    title: "AI & Workflow Automation",
-    badge: "Agentic AI",
-    tagline: "Autonomous multi-agent workflows, vector RAG pipelines, and enterprise LLM integrations.",
+    id: "srv-web-development",
+    slug: "web-development",
+    title: "High-Converting Website",
+    badge: "Fast Launch • 7–10 Days",
+    tagline:
+      "Fast, mobile-first business websites, landing pages, and online stores built to turn visitors into enquiries.",
     shortDescription:
-      "Transform human bottlenecks into self-executing systems. We engineer resilient autonomous agents, custom retrieval-augmented generation (RAG) engines, and automated document intelligence platforms.",
+      "Launch a modern, lead-focused website without agency delays. We build high-speed Next.js websites, service landing pages, and D2C storefronts with direct WhatsApp and CRM lead capture.",
     fullOverview:
-      "Apearix builds enterprise-ready AI orchestration layers that interact with your production databases, APIs, and file repositories. From fine-tuned prompt pipelines and guardrailed tool calling to hybrid semantic vector retrieval, we build systems designed for measurable token efficiency, high inference speed, and zero hallucination tolerance.",
-    iconName: "Sparkles",
+      "Most business websites look fine on a laptop but lose customers on mobile due to slow loading and confusing layouts. Apearix builds clean, conversion-focused websites using Next.js, Tailwind CSS, and technical SEO foundations—giving clinics, local brands, D2C stores, and service businesses a reliable online presence that generates daily leads.",
+    iconName: "Code2",
     featured: true,
     order: 1,
     metrics: {
-      stat: "85%+",
-      label: "Manual Effort Reduction",
+      stat: "7–10 Days",
+      label: "Typical Launch Turnaround",
     },
     deliverables: [
-      "Autonomous Multi-Agent Task Orchestration",
-      "Enterprise RAG & Hybrid Vector Search Systems",
-      "Automated OCR & Document Structuring Ingestion",
-      "Custom Model Tool-Calling & API Connectors",
-      "Inference Latency & Token Optimization Guardrails",
+      "Conversion-Focused Business Website or Campaign Landing Page",
+      "Direct WhatsApp Booking, Enquiry Forms & CRM Lead Routing",
+      "Mobile-First Responsive UI with Sub-Second Page Speed",
+      "Technical On-Page SEO, JSON-LD Schema & Google Indexing Setup",
+      "Easy Admin Content Updates & Razorpay/UPI Checkout Ready",
     ],
     subCapabilities: [
       {
-        title: "Agentic Tool Swarms",
-        description: "Autonomous reasoning loops capable of query parsing, third-party API calling, and structured database mutations.",
+        title: "Lead-First Landing Pages",
+        description:
+          "Structured layouts with clear call-to-actions, trust signals, and instant WhatsApp/form capture designed to maximize ad and organic ROI.",
       },
       {
-        title: "Enterprise Vector Knowledge Bases",
-        description: "Hybrid keyword + semantic embeddings indexing via pgvector and Pinecone with continuous re-ranking algorithms.",
+        title: "D2C & Catalog Storefronts",
+        description:
+          "Lightweight product catalogs, variant selectors, and smooth mobile checkout flows built for growing Indian and global brands.",
       },
       {
-        title: "Intelligent Data Processing",
-        description: "Zero-data-leakage OCR ingestion pipelines converting PDFs, scanned invoices, and unstructured logs into validated JSON schemas.",
+        title: "Technical SEO & Speed Optimization",
+        description:
+          "Clean semantic markup, compressed next-gen assets, and fast Core Web Vitals so your site ranks higher and loads cleanly on 4G/5G.",
       },
     ],
-    techStack: ["Python", "FastAPI", "Pinecone", "pgvector", "LangChain", "OpenAI / Claude APIs", "Docker"],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO / JSON-LD", "Vercel"],
     process: [
       {
         step: "01",
-        title: "Knowledge Audit & Schema Mapping",
-        description: "Evaluating corporate knowledge sources, token security compliance, and targeted automated outcomes.",
+        title: "Page Structure & Copy Wireframe",
+        description:
+          "Mapping your core offer, target audience objections, and high-converting section flow within 24 hours.",
       },
       {
         step: "02",
-        title: "Pipeline & Agent Prototyping",
-        description: "Implementing retrieval chunking heuristics, agentic state machines, and system guardrail validations.",
+        title: "Responsive Build & Lead Integrations",
+        description:
+          "Developing crisp desktop and mobile screens with WhatsApp actions, enquiry forms, and analytics tracking.",
       },
       {
         step: "03",
-        title: "Evaluation & Production Scaling",
-        description: "Benchmarking retrieval accuracy against test suites, optimizing token economics, and cloud deployment.",
+        title: "Speed Audit & Live Domain Launch",
+        description:
+          "Testing across Android/iOS viewports, configuring SSL and SEO metadata, and launching on your live domain.",
       },
     ],
     faqs: [
       {
-        question: "Can our proprietary data remain strictly private?",
-        answer: "Yes. We configure private cloud instances, strict zero-data-retention APIs, or fully self-hosted local LLMs to safeguard customer data.",
+        question: "How quickly can a business website or landing page go live?",
+        answer:
+          "Focused landing pages typically launch in 3 to 5 days, while complete multi-page business websites go live within 7 to 10 days.",
       },
       {
-        question: "How do you mitigate AI hallucinations in business-critical processes?",
-        answer: "We enforce strict JSON output schemas, hybrid vector verification checks, deterministic fallback logic, and human-in-the-loop triggers.",
-      },
-    ],
-  },
-  {
-    id: "srv-cloud-devops",
-    slug: "cloud-devops",
-    title: "Cloud Architecture & DevOps",
-    badge: "Infrastructure",
-    tagline: "Zero-downtime microservices, containerization, and automated CI/CD continuous delivery.",
-    shortDescription:
-      "Enterprise infrastructure designed for extreme reliability. We configure automated cloud topologies, blue/green release pipelines, container orchestration, and continuous telemetry monitoring.",
-    fullOverview:
-      "We design resilient, self-healing cloud setups across AWS, Google Cloud, and dedicated VPS nodes. Through declarative Infrastructure as Code (IaC), container clusters, and hardened network security, Apearix protects your deployments from latency spikes, cascading service failures, and human deployment errors.",
-    iconName: "Cloud",
-    featured: false,
-    order: 2,
-    metrics: {
-      stat: "99.99%",
-      label: "Guaranteed Production Uptime",
-    },
-    deliverables: [
-      "Infrastructure as Code (IaC via Terraform & Docker)",
-      "Zero-Downtime Blue/Green Deployments",
-      "Automated GitHub Actions CI/CD Delivery Pipelines",
-      "SOC2-Compliant Security, Secrets & VPC Hardening",
-      "Centralized APM, Log Aggregation & Incident Alerts",
-    ],
-    subCapabilities: [
-      {
-        title: "Continuous Delivery Automations",
-        description: "Hermetic container build workflows with automated integration suites, branch previews, and canary rollouts.",
-      },
-      {
-        title: "Database Topologies & Caching",
-        description: "High-availability PostgreSQL replication, read replicas, automated point-in-time recovery, and Redis caching layers.",
-      },
-      {
-        title: "Hardened Network Edge",
-        description: "Cloudflare enterprise routing, WAF rules, DDoS mitigation, and SSL/TLS automation for all service gateways.",
-      },
-    ],
-    techStack: ["Docker", "AWS / GCP", "Terraform", "GitHub Actions", "PostgreSQL", "Redis", "Nginx"],
-    process: [
-      {
-        step: "01",
-        title: "Infrastructure & Security Audit",
-        description: "Assessing current server load patterns, network topology, backup resilience, and deployment vulnerabilities.",
-      },
-      {
-        step: "02",
-        title: "Declarative Code Configuration",
-        description: "Codifying all server resources into reproducible Terraform blueprints and containerizing runtime environments.",
-      },
-      {
-        step: "03",
-        title: "Automated Pipeline Handover",
-        description: "Wiring webhook-triggered test pipelines, canary stages, and real-time observability telemetry dashboards.",
-      },
-    ],
-    faqs: [
-      {
-        question: "How do you handle zero-downtime database migrations?",
-        answer: "We use multi-phase expand/contract schema evolution patterns and automated rollback scripts to ensure zero user disruptions.",
-      },
-      {
-        question: "Do you support self-hosted or dedicated bare-metal setups?",
-        answer: "Yes, we architect for AWS/GCP hyperscalers as well as dedicated bare-metal setups using Docker Swarm or lightweight Kubernetes.",
-      },
-    ],
-  },
-  {
-    id: "srv-mobile-app-dev",
-    slug: "mobile-app-development",
-    title: "Mobile App Development",
-    badge: "Cross-Platform",
-    tagline: "Silky 60fps native iOS & Android applications powered by Flutter and Dart.",
-    shortDescription:
-      "Craft modern mobile experiences with unified codebases. We build cross-platform mobile apps complete with offline-first synchronization, real-time telemetry, and hardware integrations.",
-    fullOverview:
-      "Apearix engineers performance-first mobile products. By leveraging Flutter and Dart, we deliver applications that look, feel, and perform like handwritten native Swift and Kotlin apps. Every product includes offline-first local databases, real-time push alerts, biometric protection, and deep-link routing.",
-    iconName: "Smartphone",
-    featured: false,
-    order: 3,
-    metrics: {
-      stat: "60 FPS",
-      label: "Fluid Native Frame Delivery",
-    },
-    deliverables: [
-      "Unified iOS & Android Releases from a Single Codebase",
-      "Offline-First SQLite, Isar & Room Cache Synchronization",
-      "Biometric Authentication & Native Hardware Bridges",
-      "Live GPS Telemetry & Background Tracking Engines",
-      "Automated Play Store & App Store Distribution Pipelines",
-    ],
-    subCapabilities: [
-      {
-        title: "Reactive State Architecture",
-        description: "Maintainable state management via Riverpod / BLoC separating business logic from UI paint loops cleanly.",
-      },
-      {
-        title: "Background Processing & Sync",
-        description: "Continuous background sync queues that queue network mutations and sync automatically when internet connectivity returns.",
-      },
-      {
-        title: "Platform Hardware Channels",
-        description: "Custom native Kotlin & Swift bridging for specialized hardware access: Bluetooth peripherals, camera lenses, and sensors.",
-      },
-    ],
-    techStack: ["Flutter", "Dart", "Firebase", "SQLite", "Riverpod", "Android SDK", "iOS Xcode"],
-    process: [
-      {
-        step: "01",
-        title: "Mobile UX & Architecture Plan",
-        description: "Formulating offline-first sync topologies, screen routing graphs, and design system component standards.",
-      },
-      {
-        step: "02",
-        title: "Feature Sprints & Hardware Bridges",
-        description: "Writing typed UI layouts, native platform bridges, local persistent stores, and unit-tested business logic.",
-      },
-      {
-        step: "03",
-        title: "TestFlight & Release Certification",
-        description: "Running automated device farm regression tests, resolving store compliance checks, and publishing to stores.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Does Flutter compromise performance compared to pure native code?",
-        answer: "No. Flutter compiles directly to machine ARM code and renders via Impeller, ensuring consistent 60–120 FPS performance.",
-      },
-      {
-        question: "Can you assist with App Store and Google Play rejections?",
-        answer: "Yes, our team handles metadata compliance, privacy manifest declarations, permissions justifications, and store approvals.",
-      },
-    ],
-  },
-  {
-    id: "srv-saas-development",
-    slug: "saas-development",
-    title: "SaaS Product Engineering",
-    badge: "Cloud Software",
-    tagline: "End-to-end multi-tenant SaaS platforms built for scale, recurring monetization, and speed.",
-    shortDescription:
-      "Turn product visions into scalable cloud software. We engineer multi-tenant SaaS backends, tiered subscription systems, administrative dashboards, and self-serve onboarding journeys.",
-    fullOverview:
-      "Building a viable SaaS demands more than typical web pages. Apearix architects complete subscription platforms built for recurring revenue, tenant isolation, compliance audit logs, Stripe/Razorpay billing cycles, and low-latency client performance using modern Next.js and NestJS foundations.",
-    iconName: "Layers",
-    featured: true,
-    order: 4,
-    metrics: {
-      stat: "4x Faster",
-      label: "Time-to-Market MVP Cadence",
-    },
-    deliverables: [
-      "Multi-Tenant Database Architectures (Schema & Row-Level Isolation)",
-      "Automated Recurring Billing (Stripe / Razorpay Subscriptions)",
-      "Enterprise Role-Based Access Control (RBAC) & Team Workspaces",
-      "Real-Time Analytics Dashboards & Data Visualization",
-      "Developer-Facing REST & Webhook API Ecosystems",
-    ],
-    subCapabilities: [
-      {
-        title: "Tenant Isolation Security",
-        description: "Configuring schema-level or row-level tenant security to guarantee total data privacy between enterprise accounts.",
-      },
-      {
-        title: "Lifecycle Billing Automations",
-        description: "Handling trial flows, plan upgrades, usage metering, payment retries, dunning emails, and tax invoice generation.",
-      },
-      {
-        title: "Granular Team Permissions",
-        description: "Configurable workspace invitations, permission matrix tables, audit logging, and single sign-on (SSO) connectors.",
-      },
-    ],
-    techStack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Tailwind CSS", "Stripe"],
-    process: [
-      {
-        step: "01",
-        title: "Data Modeling & Multi-Tenancy Strategy",
-        description: "Establishing tenant isolation models, database normalization, subscription tiers, and API contract designs.",
-      },
-      {
-        step: "02",
-        title: "Core Platform Development",
-        description: "Constructing authentication, workspace onboarding, payment webhooks, and performant data tables.",
-      },
-      {
-        step: "03",
-        title: "Hardening & Production Launch",
-        description: "Enforcing API rate limits, edge caching, webhook idempotency, and automated database backups.",
-      },
-    ],
-    faqs: [
-      {
-        question: "How do you protect cross-tenant data leakage?",
-        answer: "We implement rigorous database Row-Level Security (RLS) policies and tenant-scoped database sessions across every query.",
-      },
-      {
-        question: "Can we support both credit card and regional payment gateways?",
-        answer: "Yes, we integrate unified billing engines supporting Stripe, Razorpay, LemonSqueezy, and wire invoice workflows.",
+        question: "Can leads go directly to my WhatsApp or email?",
+        answer:
+          "Yes. We configure instant WhatsApp booking flows, email notifications, and Google Sheets or CRM webhooks out of the box.",
       },
     ],
   },
   {
     id: "srv-ui-ux-design",
     slug: "ui-ux-design",
-    title: "UI/UX & Design Systems",
-    badge: "Design Systems",
-    tagline: "Tokenized design systems, accessible ergonomics, and pixel-precise front-end handoffs.",
+    title: "UI/UX & Product Design Systems",
+    badge: "Design & Redesign",
+    tagline:
+      "Clean interfaces, interactive Figma prototypes, and reusable Tailwind design systems that elevate user trust.",
     shortDescription:
-      "Bridge the void between aesthetic design and code implementation. We build cohesive, accessible design tokens in Figma and convert them into battle-tested React UI systems.",
+      "Upgrade outdated screens or validate your product before coding. We design intuitive user flows, clickable Figma prototypes, and scalable React/Tailwind component libraries.",
     fullOverview:
-      "Great software pairs visual refinement with interaction speed. We design clean layouts, contrast-tested typography scales, responsive grids, and micro-interactions. Every Figma component directly reflects Tailwind CSS variables to eliminate design-to-code friction.",
+      "First impressions decide whether a user stays or bounces. Apearix pairs clean visual hierarchy with practical usability—redesigning cluttered websites, crafting mobile app interfaces, and building tokenized Figma-to-Tailwind design systems so your engineering team ships faster with consistent quality.",
     iconName: "Palette",
     featured: false,
-    order: 5,
+    order: 2,
     metrics: {
       stat: "WCAG 2.1",
-      label: "AA Accessibility Compliance",
+      label: "AA Contrast & Usability Standards",
     },
     deliverables: [
-      "Tokenized Figma Design System Libraries (Dark & Light Modes)",
-      "High-Fidelity Interactive Prototypes & User Flow Diagrams",
-      "Pixel-Matched Tailwind CSS Component Implementations",
-      "Micro-Animations, Page Transitions & Skeleton Loaders",
-      "Full Product Usability Audits & Friction Elimination",
+      "Website & Mobile App UI/UX Redesigns",
+      "Clickable High-Fidelity Figma Prototypes & User Flows",
+      "Tokenized Design Systems (Light & Dark Mode Ready)",
+      "Production-Ready Tailwind CSS & React UI Components",
+      "Conversion & Checkout Friction Audits",
     ],
     subCapabilities: [
       {
-        title: "Design Tokens in Production",
-        description: "Harmonizing typography scales, spacing units, and color palettes into semantic CSS variables for instant themes.",
+        title: "Website & App Makeovers",
+        description:
+          "Modernizing dated interfaces into crisp, trustworthy layouts modeled after top global software products.",
       },
       {
-        title: "Complex Workspace UX",
-        description: "Designing uncluttered information architectures for dense data tables, modal drawers, and multi-step workflows.",
+        title: "Interactive MVP Prototypes",
+        description:
+          "Clickable Figma flows you can test with real customers or pitch to investors before committing to full engineering.",
       },
       {
-        title: "Motion & Feedback Dynamics",
-        description: "Crafting micro-interactions with Framer Motion that provide immediate, tactile feedback for user actions.",
+        title: "Figma-to-Code Design Tokens",
+        description:
+          "Synchronized typography scales, spacing rules, and color variables mapped directly to Tailwind CSS tokens.",
       },
     ],
-    techStack: ["Figma", "Tailwind CSS", "Framer Motion", "Radix UI", "CSS Variables", "Design Tokens"],
+    techStack: ["Figma", "Tailwind CSS", "Framer Motion", "Radix UI", "Design Tokens"],
     process: [
       {
         step: "01",
-        title: "User Journey & Wireframe Scaffolding",
-        description: "Mapping core conversion funnels, screen states, navigation hierarchies, and content density priorities.",
+        title: "UX Audit & User Flow Mapping",
+        description:
+          "Identifying navigation bottlenecks, clarifying screen hierarchy, and wireframing key user journeys.",
       },
       {
         step: "02",
-        title: "Tokenized System Definition",
-        description: "Establishing primary colors, high-contrast typography, interactive button states, and Figma variables.",
+        title: "Visual Design & Component System",
+        description:
+          "Crafting high-contrast layouts, responsive breakpoints, and reusable UI states in Figma.",
       },
       {
         step: "03",
-        title: "Code Sync & Interactive Handoff",
-        description: "Translating layouts directly into clean, modular Tailwind CSS and accessible React JSX components.",
+        title: "Interactive Prototype & Dev Handoff",
+        description:
+          "Delivering organized Figma libraries alongside clean, copy-ready Tailwind/React components.",
       },
     ],
     faqs: [
       {
-        question: "Do you design both Dark and Light mode interfaces?",
-        answer: "Yes. All design components are built with matched token pairs for seamless, system-respecting dark and light modes.",
+        question: "Can I hire Apearix only for UI/UX design before development?",
+        answer:
+          "Yes. Many founders start with a 1-week UI/UX sprint to finalize screens and prototypes before moving into development.",
       },
       {
-        question: "Will developers receive organized Figma files?",
-        answer: "Absolutely. Our Figma files are fully organized using auto-layout, named token variables, and detailed component states.",
+        question: "Will I receive full ownership of the Figma source files?",
+        answer:
+          "Yes, you receive complete access to organized Figma files, design tokens, and exported assets upon completion.",
       },
     ],
   },
   {
-    id: "srv-web-development",
-    slug: "web-development",
-    title: "Modern Web Engineering",
-    badge: "Full-Stack Web",
-    tagline: "Sub-second load times, dynamic App Router architecture, and enterprise SEO performance.",
+    id: "srv-ai-automation",
+    slug: "ai-automation",
+    title: "AI & Workflow Automation",
+    badge: "AI Agents & Bots",
+    tagline:
+      "Automate repetitive customer replies, lead qualification, document processing, and daily operations.",
     shortDescription:
-      "Craft high-velocity web applications that perform under traffic. We build modern frontends and robust backends with Next.js, TypeScript, and clean modular APIs.",
+      "Cut manual busywork with practical AI systems. We build WhatsApp and web AI assistants, automated CRM follow-ups, PDF/invoice extractors, and custom LLM workflows.",
     fullOverview:
-      "Modern web platforms need instant rendering, top-notch SEO discovery, and strict type safety. Apearix builds websites using the Next.js App Router, React Server Components (RSC), and edge computing. The result is instant navigation, clean code architecture, and high search engine rankings.",
-    iconName: "Code2",
+      "You do not need a massive enterprise budget to benefit from AI. Apearix builds focused, ROI-driven automations that handle repetitive tasks around the clock—from qualifying incoming WhatsApp leads and answering product FAQs from your documents to syncing orders, invoices, and reports automatically.",
+    iconName: "Sparkles",
     featured: true,
-    order: 6,
+    order: 3,
     metrics: {
-      stat: "< 100ms",
-      label: "First Contentful Paint Target",
+      stat: "85%+",
+      label: "Manual Effort Reduction",
     },
     deliverables: [
-      "Next.js App Router & React Server Component (RSC) Architecture",
-      "Search Engine Optimization (Structured JSON-LD & Dynamic Sitemaps)",
-      "High-Performance Edge Caching & Incremental Static Regeneration (ISR)",
-      "Type-Safe API Routes with Zod Runtime Schema Validation",
-      "Dynamic CMS Integrations & Real-Time Content Publishing",
+      "WhatsApp & Website AI Lead Qualification Assistants",
+      "Custom Knowledge-Base Chatbots (Trained on Your PDFs & Docs)",
+      "Automated CRM, Google Sheets & Email Follow-Up Pipelines",
+      "OCR Invoice, Receipt & Document Data Extraction",
+      "Guardrailed LLM API & Webhook Integrations",
     ],
     subCapabilities: [
       {
-        title: "React Server Components",
-        description: "Minimizing client bundle sizes by moving data-heavy queries and operations directly to the server tier.",
+        title: "24/7 WhatsApp & Web AI Agents",
+        description:
+          "Instant, natural responses to customer enquiries, appointment booking, and catalog questions synced to your CRM.",
       },
       {
-        title: "Technical SEO & Performance",
-        description: "Structured Schema.org markup, optimized image delivery, and sub-second page performance across devices.",
+        title: "Document & Knowledge Search (RAG)",
+        description:
+          "Connect company SOPs, price lists, and PDFs so teams or customers get accurate, source-backed answers in seconds.",
       },
       {
-        title: "Secure API Communication",
-        description: "Zod-validated API endpoints, strict CORS policies, and rate-limited route handlers preventing abuse.",
+        title: "No-Leakage Operations Sync",
+        description:
+          "Automated triggers connecting forms, payment gateways, sheets, and internal notifications without manual copy-pasting.",
       },
     ],
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Zod"],
+    techStack: ["OpenAI / Claude APIs", "Python", "FastAPI", "Node.js", "pgvector", "WhatsApp Cloud API"],
     process: [
       {
         step: "01",
-        title: "Architecture & Component Tree Planning",
-        description: "Designing route structures, Server vs Client component boundaries, and schema data models.",
+        title: "Bottleneck & Workflow Audit",
+        description:
+          "Pinpointing repetitive manual tasks, lead drop-off points, and data sources ready for automation.",
       },
       {
         step: "02",
-        title: "Full-Stack Implementation",
-        description: "Developing responsive UI screens, connecting type-safe API queries, and verifying data validation flows.",
+        title: "Agent & Pipeline Build",
+        description:
+          "Connecting LLM prompts, knowledge retrieval, and webhook triggers with strict output guardrails.",
       },
       {
         step: "03",
-        title: "Vitals Hardening & Deployment",
-        description: "Running Core Web Vitals audits, verifying OpenGraph cards and metadata, and deploying to production.",
+        title: "Live Testing & Handover",
+        description:
+          "Validating edge cases, setting usage caps, and deploying with a simple monitoring dashboard.",
       },
     ],
     faqs: [
       {
-        question: "Why do you use Next.js App Router for web applications?",
-        answer: "It provides optimal SEO indexing, instant server-side page hydration, and small JavaScript bundles sent to browsers.",
+        question: "Can you automate WhatsApp enquiries and follow-ups for my business?",
+        answer:
+          "Yes. We build official WhatsApp API workflows that greet leads, answer common questions, qualify requirements, and notify your team.",
       },
       {
-        question: "Can this scale to hundreds of thousands of monthly visitors?",
-        answer: "Yes. By using edge caching and ISR, pages are served directly from global CDNs with minimal server compute load.",
+        question: "Is my business data kept private when using AI workflows?",
+        answer:
+          "Yes. We use zero-data-retention API configurations and isolated databases so your documents and customer logs stay private.",
+      },
+    ],
+  },
+  {
+    id: "srv-mobile-app-dev",
+    slug: "mobile-app-development",
+    title: "Mobile App (Flutter / Android)",
+    badge: "iOS & Android",
+    tagline:
+      "Smooth 60fps cross-platform Flutter and native Android apps built for daily reliability.",
+    shortDescription:
+      "Launch on both Android and iOS from a single clean codebase. We build customer apps, booking platforms, field-ops tools, and native Android apps with offline sync and GPS tracking.",
+    fullOverview:
+      "Apearix engineers fast, battery-friendly mobile apps tailored for real-world network conditions. Using Flutter and native Android Kotlin, we build responsive interfaces with offline local storage, push notifications, UPI/payment SDKs, GPS/maps integration, and complete Play Store and App Store publishing support.",
+    iconName: "Smartphone",
+    featured: false,
+    order: 4,
+    metrics: {
+      stat: "60 FPS",
+      label: "Fluid Native Frame Delivery",
+    },
+    deliverables: [
+      "Cross-Platform Android & iOS Apps from One Flutter Codebase",
+      "Native Android (Kotlin) Apps for Hardware & Background Services",
+      "Offline-First Local Storage & Auto Cloud Synchronization",
+      "Google Maps, Live GPS Tracking & Push Notification Engines",
+      "Google Play Console & Apple App Store Release Handling",
+    ],
+    subCapabilities: [
+      {
+        title: "Unified Flutter Development",
+        description:
+          "Ship simultaneously on Android and iOS without paying twice for separate engineering teams.",
+      },
+      {
+        title: "Offline-First & Low-Network Resilience",
+        description:
+          "Local SQLite/Isar caching lets users keep working seamlessly even in weak mobile coverage areas.",
+      },
+      {
+        title: "Payments, Maps & Native Bridges",
+        description:
+          "Smooth integration with Razorpay/UPI, OTP login, camera/QR scanners, and location services.",
+      },
+    ],
+    techStack: ["Flutter", "Dart", "Android Kotlin", "Firebase", "SQLite", "REST APIs"],
+    process: [
+      {
+        step: "01",
+        title: "App Flow & Screen Blueprint",
+        description:
+          "Finalizing user roles, screen navigation, API contracts, and offline data sync requirements.",
+      },
+      {
+        step: "02",
+        title: "Weekly APK Builds & Feature Sprints",
+        description:
+          "Delivering testable Android builds every week so you can track progress directly on your phone.",
+      },
+      {
+        step: "03",
+        title: "QA Testing & Store Publishing",
+        description:
+          "Testing across real Android/iOS devices, configuring store listings, and handling release approvals.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Should I choose Flutter or Native Android for my app?",
+        answer:
+          "For most consumer and business apps targeting both Android and iOS, Flutter saves roughly 40% in build time while delivering native speed. For specialized background/GPS utilities, we also build pure Android Kotlin.",
+      },
+      {
+        question: "Will you help upload the app to the Google Play Store?",
+        answer:
+          "Yes, we handle signed AAB/IPA builds, privacy declarations, store screenshots, and review submission.",
+      },
+    ],
+  },
+  {
+    id: "srv-saas-development",
+    slug: "saas-development",
+    title: "Custom SaaS / Web Platform",
+    badge: "SaaS & Portals",
+    tagline:
+      "Multi-tenant SaaS products, custom ERP portals, and role-based web platforms built to scale.",
+    shortDescription:
+      "Turn your product idea or internal operations into a scalable web platform. We architect multi-tenant SaaS MVPs, admin dashboards, subscription billing, and custom business ERPs.",
+    fullOverview:
+      "When off-the-shelf tools hold your business back—or when you are launching a software product—Apearix builds the complete full-stack foundation. Using Next.js, NestJS, and PostgreSQL, we engineer secure authentication, team workspaces, Razorpay/Stripe subscriptions, and real-time analytics dashboards ready for growth.",
+    iconName: "Layers",
+    featured: true,
+    order: 5,
+    metrics: {
+      stat: "4x Faster",
+      label: "MVP-to-Production Delivery",
+    },
+    deliverables: [
+      "Full-Stack SaaS MVP & Multi-Tenant Cloud Architecture",
+      "Custom Business ERPs, Inventory & Operations Portals",
+      "Recurring Subscription Billing (Razorpay / Stripe Integration)",
+      "Role-Based Access Control (Admin, Staff & Client Portals)",
+      "Real-Time Reporting Dashboards & REST/Webhook APIs",
+    ],
+    subCapabilities: [
+      {
+        title: "Rapid SaaS MVP Launch",
+        description:
+          "Go from validated concept to paying users in 4–6 weeks with clean, modular code you can scale easily.",
+      },
+      {
+        title: "Custom Business Portals & ERPs",
+        description:
+          "Replace messy Excel sheets with tailored order, billing, QC, and partner management dashboards.",
+      },
+      {
+        title: "Subscriptions & Access Security",
+        description:
+          "Automated plan upgrades, invoice generation, OTP/SSO login, and strict tenant data isolation.",
+      },
+    ],
+    techStack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Tailwind CSS", "Razorpay / Stripe"],
+    process: [
+      {
+        step: "01",
+        title: "Database Schema & Scope Lock",
+        description:
+          "Defining user roles, data models, billing plans, and core MVP features to avoid scope creep.",
+      },
+      {
+        step: "02",
+        title: "Full-Stack Sprint Execution",
+        description:
+          "Building type-safe APIs, responsive dashboards, payment webhooks, and automated role permissions.",
+      },
+      {
+        step: "03",
+        title: "Security Hardening & Cloud Launch",
+        description:
+          "Configuring automated backups, rate limiting, SSL, and production monitoring for reliable uptime.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can we start with a lean MVP and add features later?",
+        answer:
+          "Yes. We structure the database and API modules cleanly so you can launch core features fast and expand without rewriting.",
+      },
+      {
+        question: "Do we get complete ownership of the source code?",
+        answer:
+          "Yes, 100% of the repository, database schemas, and deployment documentation belong to you upon handover.",
       },
     ],
   },
