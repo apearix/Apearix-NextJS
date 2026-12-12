@@ -2,8 +2,14 @@ import { cache } from "react";
 import { serverApi } from "@/lib/serverApi";
 import type { ProjectCategory, ProjectItem } from "@/components/site/cards/ProjectCard";
 import type { BlogPost } from "@/lib/services/site/blogs";
+import {
+  normalizeProjectType,
+  PROJECT_TYPE_LABELS,
+  type ProjectType as ProjectTypeCode,
+} from "@/schemas/project.schema";
 
 export type SitePortfolioProject = ProjectItem & {
+  projectTypeCode?: ProjectTypeCode;
   projectType: "Client Project" | "Apearix Product";
   description?: string;
   clientName?: string;
@@ -43,10 +49,8 @@ function escapeHtml(value: string): string {
 }
 
 export function mapRawSiteProject(item: any): SitePortfolioProject {
-  const projectType =
-    item.project_type === "Client Project"
-      ? "Client Project"
-      : "Apearix Product";
+  const projectTypeCode = normalizeProjectType(item.project_type);
+  const projectType = PROJECT_TYPE_LABELS[projectTypeCode];
 
   const status =
     item.deployment_status === "In Production"
@@ -64,6 +68,7 @@ export function mapRawSiteProject(item: any): SitePortfolioProject {
     slug: String(item.slug || ""),
     title: String(item.name || item.title || ""),
     tagline: String(item.tagline || ""),
+    projectTypeCode,
     projectType,
     category: normalizeCategory(item.category),
     industry: String(item.industry || item.category?.name || "Software"),

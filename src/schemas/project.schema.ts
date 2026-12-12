@@ -1,6 +1,28 @@
 import { z } from "zod";
 
-export const PROJECT_TYPES = ["Apearix Product", "Client Project"] as const;
+export const PROJECT_TYPES = [1, 2] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+
+export const PROJECT_TYPE_LABELS: Record<
+  ProjectType,
+  "Apearix Product" | "Client Project"
+> = {
+  1: "Apearix Product",
+  2: "Client Project",
+};
+
+export const PROJECT_TYPE_OPTIONS: {
+  value: ProjectType;
+  label: "Apearix Product" | "Client Project";
+}[] = [
+  { value: 1, label: "Apearix Product" },
+  { value: 2, label: "Client Project" },
+];
+
+export function normalizeProjectType(raw: unknown): ProjectType {
+  if (raw === 2 || raw === "2" || raw === "Client Project") return 2;
+  return 1;
+}
 export const PROJECT_DEPLOYMENT_STATUSES = [
   "Live",
   "In Production",
@@ -22,7 +44,12 @@ export const baseProjectSchema = z.object({
       "Slug must contain only lowercase alphanumeric characters and hyphens"
     ),
   is_manual_slug: z.boolean().default(false),
-  project_type: z.enum(PROJECT_TYPES).default("Apearix Product"),
+  project_type: z.coerce
+    .number()
+    .refine((v): v is ProjectType => v === 1 || v === 2, {
+      message: "Project type must be 1 (Apearix Product) or 2 (Client Project)",
+    })
+    .default(1),
   tagline: z
     .string()
     .max(350, "Tagline must not exceed 350 characters")
@@ -105,7 +132,6 @@ export const bulkImportProjectSchema = z.object({
   items: z.array(createProjectSchema).min(1, "At least one project is required"),
 });
 
-export type ProjectType = (typeof PROJECT_TYPES)[number];
 export type ProjectDeploymentStatus = (typeof PROJECT_DEPLOYMENT_STATUSES)[number];
 export type CreateProjectInput = z.input<typeof createProjectSchema>;
 export type CreateProjectOutput = z.output<typeof createProjectSchema>;

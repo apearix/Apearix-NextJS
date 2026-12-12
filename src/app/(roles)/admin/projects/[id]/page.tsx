@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { serverApi } from "@/lib/serverApi";
 import { formatProjectItem } from "@/lib/services/admin/projects";
+import { PROJECT_TYPE_LABELS } from "@/schemas/project.schema";
 import { PageHeader } from "@/components/admin/common/PageHeader";
 import { SectionCard } from "@/components/admin/common/SectionCard";
 import { formatDateTimeInTimezone } from "@/lib/timezone";
@@ -53,14 +54,15 @@ export default async function ProjectShowPage({
 
   const project = formatProjectItem(rawItem);
   const categoryName = project.category?.name || "Uncategorized";
-  const isProduct = project.project_type === "Apearix Product";
+  const isProduct = project.project_type === 1;
+  const projectTypeLabel = PROJECT_TYPE_LABELS[project.project_type];
   const inStock = (project.stock ?? 0) > 0;
 
   return (
     <main className="max-w-7xl mx-auto pb-16">
       <PageHeader
         title={project.name}
-        subtitle={`${project.project_type} • ${project.deployment_status}`}
+        subtitle={`${projectTypeLabel} • ${project.deployment_status}`}
         badge={project.is_active ? "Active" : "Inactive"}
         btn={
           <div className="flex items-center gap-2">
@@ -115,7 +117,7 @@ export default async function ProjectShowPage({
                           : "bg-slate-100 text-slate-700"
                       }`}
                     >
-                      {project.project_type}
+                      {projectTypeLabel}
                     </span>
                   </div>
                   {project.tagline && (

@@ -18,7 +18,11 @@ import {
   Code2,
 } from "lucide-react";
 import { QuickViewDrawer } from "@/components/admin/common/QuickViewDrawer";
-import type { ProjectFormValues } from "@/schemas/project.schema";
+import {
+  normalizeProjectType,
+  PROJECT_TYPE_LABELS,
+  type ProjectFormValues,
+} from "@/schemas/project.schema";
 import { formatDateTimeInTimezone } from "@/lib/timezone";
 
 export interface ProjectQuickViewDrawerProps {
@@ -42,7 +46,8 @@ export function ProjectQuickViewDrawer({
 
   const activeProject = project || cachedProject;
   const categoryDisplay = activeProject?.category?.name || "Uncategorized";
-  const isProduct = activeProject?.project_type === "Apearix Product";
+  const projectTypeCode = normalizeProjectType(activeProject?.project_type);
+  const isProduct = projectTypeCode === 1;
 
   return (
     <QuickViewDrawer
@@ -67,7 +72,7 @@ export function ProjectQuickViewDrawer({
                   : "bg-slate-100 text-slate-700"
               }`}
             >
-              {activeProject.project_type}
+              {PROJECT_TYPE_LABELS[projectTypeCode]}
             </span>
             <span className="text-xs text-muted font-mono truncate">
               /portfolio/{activeProject.slug}

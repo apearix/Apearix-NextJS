@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Mail, Phone } from 'lucide-react';
+import type { PublicSiteSettings } from '@/lib/services/site/settings';
 
 function FacebookIcon({ className = "w-5 h-5" }: { className?: string }) {
     return (
@@ -44,32 +44,37 @@ function TwitterIcon({ className = "w-5 h-5" }: { className?: string }) {
     );
 }
 
-const socialLinks = [
+const defaultSocialLinks = [
     {
+        key: 'linkedin' as const,
         name: 'LinkedIn',
         href: 'https://www.linkedin.com/company/apearix/',
         icon: LinkedInIcon,
         hoverColor: 'hover:text-white hover:bg-[#6D28F5]/10 hover:border-white/70',
     },
     {
+        key: 'github' as const,
         name: 'GitHub',
         href: 'https://github.com/apearix',
         icon: GithubIcon,
         hoverColor: 'hover:text-white hover:bg-[#6D28F5]/10 hover:border-white/70',
     },
     {
+        key: 'twitter' as const,
         name: 'Twitter / X',
         href: 'https://x.com/apearix',
         icon: TwitterIcon,
         hoverColor: 'hover:text-white hover:bg-[#6D28F5]/10 hover:border-white/70',
     },
     {
+        key: 'instagram' as const,
         name: 'Instagram',
         href: 'https://www.instagram.com/apearix/',
         icon: InstagramIcon,
         hoverColor: 'hover:text-white hover:bg-[#6D28F5]/10 hover:border-white/70',
     },
     {
+        key: 'facebook' as const,
         name: 'Facebook',
         href: 'https://www.facebook.com/apearix',
         icon: FacebookIcon,
@@ -91,7 +96,7 @@ const companyLinks = [
     { name: 'Contact', href: '/contact' },
 ];
 
-const serviceLinks = [
+const defaultServiceLinks = [
     { name: 'UI/UX Design', href: '/services/ui-ux-design' },
     { name: 'Web Development', href: '/services/web-development' },
     { name: 'SaaS Development', href: '/services/saas-development' },
@@ -99,11 +104,8 @@ const serviceLinks = [
     { name: 'AI Automation', href: '/services/ai-automation' },
 ];
 
-const productLinks = [
-    { name: 'Apearix Labs', href: '/products' },
-    { name: 'SmartTabs', href: '/products#smarttabs' },
-    { name: 'AI Products', href: '/products#ai-products' },
-    { name: 'Developer Tools', href: '/products#developer-tools' },
+const defaultProductLinks = [
+    { name: 'Apearix Labs', href: '/portfolio?project_type=1' },
 ];
 
 const resourceLinks = [
@@ -112,7 +114,51 @@ const resourceLinks = [
     // { name: 'Documentation', href: '#' },
 ];
 
-export function Footer() {
+function limitFooterLinks(
+    items: { name: string; href: string }[],
+    moreHref: string,
+    max = 5
+) {
+    if (items.length <= max) return items;
+    return [...items.slice(0, max), { name: 'More...', href: moreHref }];
+}
+
+export function Footer({ data }: { data?: PublicSiteSettings }) {
+    const siteName = data?.site_name?.trim() || 'Apearix';
+    const shortDescription =
+        data?.short_description?.trim() ||
+        'Engineering Intelligence. Building extraordinary digital experiences, intelligent automated systems, and enterprise cloud solutions.';
+    const contactEmail = data?.contact_email?.trim() || 'contact@apearix.com';
+    const contactPhone = data?.contact_phone?.trim() || '+91 72411 31839';
+    const phoneHref = `tel:${contactPhone.replace(/[^+\d]/g, '')}`;
+
+    const socialLinks = defaultSocialLinks
+        .map((item) => ({
+            ...item,
+            href: data?.social_links?.[item.key] ?? item.href,
+        }))
+        .filter((item) => Boolean(item.href && item.href.trim()));
+
+    const serviceLinks = limitFooterLinks(
+        data?.services && data.services.length > 0
+            ? data.services.map((s) => ({
+                name: s.name,
+                href: `/services/${s.slug}`,
+            }))
+            : defaultServiceLinks,
+        '/services'
+    );
+
+    const productLinks = limitFooterLinks(
+        data?.products && data.products.length > 0
+            ? data.products.map((p) => ({
+                name: p.name,
+                href: `/portfolio/${p.slug}`,
+            }))
+            : defaultProductLinks,
+        '/portfolio?project_type=1'
+    );
+
     return (
         <footer className="relative bg-footer text-white pt-12 sm:pt-16 pb-8 overflow-hidden border-t border-white/10">
             {/* Background Ambient Glows */}
@@ -126,32 +172,32 @@ export function Footer() {
                     <div className="col-span-2 md:col-span-6 lg:col-span-4  space-y-2 sm:space-y-4">
                         <div className="flex items-center gap-3">
                             <Link href="/" className="text-3xl font-semibold tracking-tight text-white flex items-center gap-2">
-                                <span>Apearix</span>
+                                <span>{siteName}</span>
                             </Link>
                         </div>
 
                         <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-sm">
-                            Engineering Intelligence. Building extraordinary digital experiences, intelligent automated systems, and enterprise cloud solutions.
+                            {shortDescription}
                         </p>
 
                         {/* Direct Contact Card */}
                         <div className="space-y-2">
                             <a
-                                href="mailto:contact@apearix.com"
+                                href={`mailto:${contactEmail}`}
                                 className="group flex items-center gap-3 text-sm hover:text-white text-slate-400 transition-colors"
                             >
                                 <Mail className="w-4 h-4 text-white/60 hover:primary" />
 
-                                <span className="font-medium">contact@apearix.com</span>
+                                <span className="font-medium">{contactEmail}</span>
                             </a>
 
                             <a
-                                href="tel:+917241131839"
+                                href={phoneHref}
                                 className="group flex items-center gap-3 text-sm hover:text-white text-slate-400 transition-colors"
                             >
                                 <Phone className="w-4 h-4 text-white/60 hover:primary" />
 
-                                <span className="font-medium">+91 72411 31839</span>
+                                <span className="font-medium">{contactPhone}</span>
                             </a>
                         </div>
 
@@ -172,26 +218,7 @@ export function Footer() {
                         </div>
                     </div>
 
-
-                    <div className="md:col-span-3 lg:col-span-2 space-y-4 md:pt-1">
-                        <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                            Company
-                        </h4>
-                        <ul className="sm:space-y-2.5">
-                            {companyLinks.map((sol) => (
-                                <li key={sol.name}>
-                                    <Link
-                                        href={sol.href}
-                                        className="text-sm text-slate-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-200"
-                                    >
-                                        {sol.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div className="md:col-span-3 lg:col-span-2 space-y-4 md:pt-1">
+                    <div className="md:col-span-3 lg:col-span-3 space-y-4 md:pt-1">
                         <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                             Services
                         </h4>
@@ -226,8 +253,26 @@ export function Footer() {
                             ))}
                         </ul>
                     </div>
-                    
+
                     <div className="md:col-span-3 lg:col-span-2 space-y-4 md:pt-1">
+                        <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+                            Company
+                        </h4>
+                        <ul className="sm:space-y-2.5">
+                            {companyLinks.map((sol) => (
+                                <li key={sol.name}>
+                                    <Link
+                                        href={sol.href}
+                                        className="text-sm text-slate-400 hover:text-white hover:translate-x-1 inline-block transition-all duration-200"
+                                    >
+                                        {sol.name}
+                                    </Link>
+                                </li>
+                            ))}
+
+                        </ul>
+                    </div>
+                    <div className="md:col-span-3 lg:col-span-1 space-y-4 md:pt-1">
                         <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
                             Resources
                         </h4>
@@ -242,8 +287,10 @@ export function Footer() {
                                     </Link>
                                 </li>
                             ))}
+
                         </ul>
                     </div>
+
 
                 </div>
 

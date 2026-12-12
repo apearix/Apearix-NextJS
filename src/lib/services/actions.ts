@@ -16,6 +16,7 @@ export async function revalidateBlogsCache(slug?: string) {
 
 export async function revalidateProjectsCache(slug?: string) {
   updateTag("projects");
+  updateTag("settings");
   if (slug?.trim()) {
     updateTag(`project-${slug.trim()}`);
   }
@@ -25,11 +26,17 @@ export async function revalidateProjectsCache(slug?: string) {
 
 export async function revalidateServicesCache(slug?: string) {
   updateTag("services");
+  updateTag("settings");
   if (slug?.trim()) {
     updateTag(`service-${slug.trim()}`);
   }
   revalidatePath("/services");
   revalidatePath("/services/[slug]", "page");
+}
+
+export async function revalidateSettingsCache() {
+  updateTag("settings");
+  revalidatePath("/", "layout");
 }
 
 export async function logout() {

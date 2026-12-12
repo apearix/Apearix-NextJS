@@ -28,6 +28,10 @@ import { ProjectQuickViewDrawer } from "@/components/admin/drawer/ProjectQuickVi
 import { ActionMenu } from "@/components/admin/common/ActionMenu";
 import { type ProjectFormValues } from "@/schemas/project.schema";
 import {
+  normalizeProjectType,
+  PROJECT_TYPE_LABELS,
+} from "@/schemas/project.schema";
+import {
   index as fetchProjectsApi,
   destroy as deleteProjectApi,
   update as updateProjectApi,
@@ -42,7 +46,7 @@ const SAMPLE_PROJECT_IMPORT = [
     name: "SmartTabs",
     slug: "smarttabs-browser-extension",
     is_manual_slug: false,
-    project_type: "Apearix Product",
+    project_type: 1,
     tagline:
       "A lightweight Chrome and Edge workspace extension that groups active research tabs and restores saved sessions in one click.",
     industry: "Productivity Tools",
@@ -117,10 +121,8 @@ export default function AdminProjectsPage() {
       all: projects.length,
       active: projects.filter((p) => p.is_active).length,
       inactive: projects.filter((p) => !p.is_active).length,
-      products: projects.filter((p) => p.project_type === "Apearix Product")
-        .length,
-      clients: projects.filter((p) => p.project_type === "Client Project")
-        .length,
+      products: projects.filter((p) => p.project_type === 1).length,
+      clients: projects.filter((p) => p.project_type === 2).length,
     }),
     [projects]
   );
@@ -128,7 +130,8 @@ export default function AdminProjectsPage() {
   const filteredProjects = useMemo(() => {
     return projects
       .filter((p) => {
-        if (typeFilter !== "all" && p.project_type !== typeFilter) return false;
+        if (typeFilter !== "all" && String(p.project_type) !== typeFilter)
+          return false;
         if (statusFilter === "active" && !p.is_active) return false;
         if (statusFilter === "inactive" && p.is_active) return false;
         if (
@@ -350,7 +353,7 @@ export default function AdminProjectsPage() {
       const rows = target.map((p) => [
         `"${(p.name || "").replace(/"/g, '""')}"`,
         `"${p.slug || ""}"`,
-        `"${p.project_type || ""}"`,
+        `"${PROJECT_TYPE_LABELS[p.project_type] || ""}"`,
         `"${(p.category?.name || "").replace(/"/g, '""')}"`,
         `"${(p.industry || "").replace(/"/g, '""')}"`,
         `"${p.deployment_status || ""}"`,
@@ -399,10 +402,7 @@ export default function AdminProjectsPage() {
       }
     }
 
-    const projectType =
-      item.project_type === "Client Project"
-        ? "Client Project"
-        : "Apearix Product";
+    const projectType = normalizeProjectType(item.project_type);
 
     const deploymentStatus =
       item.deployment_status === "In Production"
@@ -514,11 +514,11 @@ export default function AdminProjectsPage() {
               { label: `Type: All (${counts.all})`, value: "all" },
               {
                 label: `Apearix Products (${counts.products})`,
-                value: "Apearix Product",
+                value: "1",
               },
               {
                 label: `Client Projects (${counts.clients})`,
-                value: "Client Project",
+                value: "2",
               },
             ],
           },
@@ -718,8 +718,7 @@ export default function AdminProjectsPage() {
                 ) : (
                   paginatedProjects.map((project) => {
                     const isSelected = selectedIds.has(project.id!);
-                    const isProduct =
-                      project.project_type === "Apearix Product";
+                    const isProduct = project.project_type === 1;
                     return (
                       <tr
                         key={project.id}
@@ -788,7 +787,7 @@ export default function AdminProjectsPage() {
                                 : "bg-slate-100 text-slate-700"
                             }`}
                           >
-                            {project.project_type}
+                            {PROJECT_TYPE_LABELS[project.project_type]}
                           </span>
                         </td>
                         <td className="py-3.5 px-3">
@@ -927,7 +926,7 @@ export default function AdminProjectsPage() {
             header: "Type",
             render: (item) => (
               <span className="font-semibold text-heading text-xs">
-                {item.project_type}
+                {PROJECT_TYPE_LABELS[normalizeProjectType(item.project_type)]}
               </span>
             ),
           },

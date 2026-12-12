@@ -1,5 +1,29 @@
 import { serverApi } from "@/lib/serverApi";
 import { clientApi } from "../../clientApi";
+import { revalidateSettingsCache } from "@/lib/services/actions";
+
+export interface SiteSocialLinks {
+  linkedin?: string;
+  github?: string;
+  twitter?: string;
+  instagram?: string;
+  facebook?: string;
+}
+
+export interface SiteSettingsData {
+  site_name?: string;
+  tagline?: string;
+  short_description?: string;
+  contact_email?: string;
+  contact_phone?: string;
+  logo_url?: string;
+  social_links?: SiteSocialLinks;
+  seo?: {
+    default_meta_title?: string;
+    default_meta_description?: string;
+  };
+  maintenance_mode?: boolean;
+}
 
 /**
  * Fetches a paginated list of Settings from the API.
@@ -41,7 +65,7 @@ export async function show(id: string | number): Promise<any> {
 /**
  * Creates or updates settings records.
  */
-export async function update(recordData: any): Promise<any> {
+export async function update(recordData: SiteSettingsData): Promise<SiteSettingsData> {
   try {
     const response = await clientApi<any>(`/api/v1/admin/settings`, {
       method: 'PATCH',
@@ -49,6 +73,7 @@ export async function update(recordData: any): Promise<any> {
       body: JSON.stringify(recordData),
     });
 
+    await revalidateSettingsCache().catch(() => {});
     return response?.data ?? response;
   } catch (error) {
     console.error(`Failed to update settings:`, error);

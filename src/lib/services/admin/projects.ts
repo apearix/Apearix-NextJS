@@ -4,6 +4,7 @@ import { revalidateProjectsCache } from "@/lib/services/actions";
 import { makeDefaultPagination } from "./common";
 import { uploadAdminImage } from "./media";
 import {
+  normalizeProjectType,
   type ProjectFormValues,
   type CreateProjectInput,
   type UpdateProjectInput,
@@ -32,8 +33,7 @@ export function formatProjectItem(item: any): ProjectFormValues {
   const categoryId =
     item.category_id || (item.category?.id ? String(item.category.id) : "");
 
-  const projectType: ProjectType =
-    item.project_type === "Client Project" ? "Client Project" : "Apearix Product";
+  const projectType: ProjectType = normalizeProjectType(item.project_type);
 
   const deploymentStatus: ProjectDeploymentStatus =
     item.deployment_status === "In Production"

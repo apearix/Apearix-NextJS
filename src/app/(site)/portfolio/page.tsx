@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { PageHeader } from "@/components/site/layout/PageHeader";
 import { getSiteProjects } from "@/lib/services/site/projects";
@@ -85,7 +86,15 @@ export default async function PortfolioPage() {
           ]}
         />
 
-        <PortfolioClient initialProjects={projects} />
+        <Suspense
+          fallback={
+            <div className="py-16 text-center text-sm text-muted">
+              Loading projects...
+            </div>
+          }
+        >
+          <PortfolioClient initialProjects={projects} />
+        </Suspense>
       </main>
     </>
   );

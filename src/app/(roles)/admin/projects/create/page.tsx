@@ -21,7 +21,7 @@ import {
 import { toast } from "sonner";
 import {
   createProjectSchema,
-  PROJECT_TYPES,
+  PROJECT_TYPE_OPTIONS,
   PROJECT_DEPLOYMENT_STATUSES,
   type CreateProjectInput,
 } from "@/schemas/project.schema";
@@ -72,7 +72,7 @@ export default function CreateProjectPage() {
       name: "",
       slug: "",
       is_manual_slug: false,
-      project_type: "Apearix Product",
+      project_type: 1,
       tagline: "",
       industry: "",
       tech_stack: [],
@@ -244,12 +244,12 @@ export default function CreateProjectPage() {
                   </label>
                   <div className="relative">
                     <select
-                      {...register("project_type")}
+                      {...register("project_type", { valueAsNumber: true })}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-heading appearance-none focus:outline-none focus:border-primary transition-all pr-9 cursor-pointer"
                     >
-                      {PROJECT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
+                      {PROJECT_TYPE_OPTIONS.map((type) => (
+                        <option key={type.value} value={type.value}>
+                          {type.label}
                         </option>
                       ))}
                     </select>
@@ -375,7 +375,7 @@ export default function CreateProjectPage() {
                 )}
               </div>
 
-              {watchedProjectType === "Client Project" && (
+              {Number(watchedProjectType) === 2 && (
                 <div>
                   <label className="block text-sm font-medium text-heading mb-1.5">
                     Client Name
@@ -443,7 +443,7 @@ export default function CreateProjectPage() {
           </SectionCard>
 
           {/* Pricing & Inventory */}
-          {watchedProjectType === "Apearix Product" && (
+          {Number(watchedProjectType) === 1 && (
             <SectionCard
               title="Pricing & Inventory"
               subtitle="Optional commercial pricing, SKU, and stock details for Apearix products."

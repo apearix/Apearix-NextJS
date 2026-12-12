@@ -1,6 +1,7 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, FolderKanban, RotateCcw, Search } from "lucide-react";
 import { ProjectCard } from "@/components/site/cards/ProjectCard";
 import type { ExtendedProjectItem } from "./portfolio-data";
@@ -25,10 +26,69 @@ const categoryOptions = [
 ] as const;
 
 export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
-  const [selectedScope, setSelectedScope] = useState<string>("All Projects");
-  const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
-  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const rawProjectType = searchParams.get("project_type");
+  const selectedScope: string =
+    rawProjectType === "1"
+      ? "Apearix Products"
+      : rawProjectType === "2"
+        ? "Client Projects"
+        : "All Projects";
+
+  const rawCategory = searchParams.get("category");
+  const selectedCategory: string =
+    rawCategory &&
+    (categoryOptions as readonly string[]).includes(rawCategory)
+      ? rawCategory
+      : "All Categories";
+
+  const urlSearch = searchParams.get("search") ?? "";
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
   const deferredQuery = useDeferredValue(searchQuery.trim().toLowerCase());
+
+  useEffect(() => {
+    setSearchQuery(urlSearch);
+  }, [urlSearch]);
+
+  const updateUrlParams = useCallback(
+    (updates: Record<string, string | null>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      for (const [key, value] of Object.entries(updates)) {
+        if (value === null || value === "") {
+          params.delete(key);
+        } else {
+          params.set(key, value);
+        }
+      }
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams]
+  );
+
+  const handleScopeChange = (scope: string) => {
+    const projectTypeParam =
+      scope === "Apearix Products"
+        ? "1"
+        : scope === "Client Projects"
+          ? "2"
+          : null;
+    updateUrlParams({ project_type: projectTypeParam });
+  };
+
+  const handleCategoryChange = (category: string) => {
+    updateUrlParams({
+      category: category === "All Categories" ? null : category,
+    });
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    updateUrlParams({ search: value.trim() ? value : null });
+  };
 
   const getScopeCount = (scope: string) => {
     if (scope === "All Projects") return initialProjects.length;
@@ -57,8 +117,8 @@ export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
         selectedScope === "All Projects"
           ? true
           : selectedScope === "Client Projects"
-          ? project.projectType === "Client Project"
-          : project.projectType === "Apearix Product";
+            ? project.projectType === "Client Project"
+            : project.projectType === "Apearix Product";
 
       if (!matchesScope) return false;
 
@@ -86,9 +146,12 @@ export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
   }, [initialProjects, selectedScope, selectedCategory, deferredQuery]);
 
   const resetFilters = () => {
-    setSelectedScope("All Projects");
-    setSelectedCategory("All Categories");
     setSearchQuery("");
+    updateUrlParams({
+      project_type: null,
+      category: null,
+      search: null,
+    });
   };
 
   return (
@@ -107,20 +170,18 @@ export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
                   <button
                     key={scope}
                     type="button"
-                    onClick={() => setSelectedScope(scope)}
-                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                      isActive
+                    onClick={() => handleScopeChange(scope)}
+                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${isActive
                         ? "bg-primary text-white shadow-sm"
                         : "border border-border bg-surface text-body hover:border-border-accent hover:bg-primary-light/50 hover:text-heading"
-                    }`}
+                      }`}
                   >
                     <span>{scope}</span>
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-none ${
-                        isActive
+                      className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold leading-none ${isActive
                           ? "bg-white/20 text-white"
                           : "bg-surface-alt text-muted"
-                      }`}
+                        }`}
                     >
                       {count}
                     </span>
@@ -136,7 +197,7 @@ export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
                 <select
                   aria-label="Filter by category"
                   value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  onChange={(e) => handleCategoryChange(e.target.value)}
                   className="appearance-none pr-10 font-medium text-heading cursor-pointer"
                 >
                   {categoryOptions.map((cat) => (
@@ -154,14 +215,14 @@ export function PortfolioClient({ initialProjects }: PortfolioClientProps) {
                 <input
                   type="text"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Search projects, Next.js, AI..."
                   className="pl-9 pr-14"
                 />
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => handleSearchChange("")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary hover:text-primary-hover"
                   >
                     Clear

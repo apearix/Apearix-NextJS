@@ -21,8 +21,9 @@ import {
 import { toast } from "sonner";
 import {
   updateProjectSchema,
-  PROJECT_TYPES,
+  PROJECT_TYPE_OPTIONS,
   PROJECT_DEPLOYMENT_STATUSES,
+  normalizeProjectType,
   type UpdateProjectInput,
 } from "@/schemas/project.schema";
 import {
@@ -77,7 +78,7 @@ export default function EditProjectClient({ project }: { project: any }) {
       name: project.name || project.title || "",
       slug: project.slug || "",
       is_manual_slug: Boolean(project.is_manual_slug),
-      project_type: project.project_type || "Apearix Product",
+      project_type: normalizeProjectType(project.project_type),
       tagline: project.tagline || "",
       industry: project.industry || "",
       tech_stack: Array.isArray(project.tech_stack) ? project.tech_stack : [],
@@ -249,12 +250,12 @@ export default function EditProjectClient({ project }: { project: any }) {
                   </label>
                   <div className="relative">
                     <select
-                      {...register("project_type")}
+                      {...register("project_type", { valueAsNumber: true })}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-heading appearance-none focus:outline-none focus:border-primary transition-all pr-9 cursor-pointer"
                     >
-                      {PROJECT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {type}
+                      {PROJECT_TYPE_OPTIONS.map((type) => (
+                        <option key={type.value} value={type.value}>
+                          {type.label}
                         </option>
                       ))}
                     </select>
@@ -380,7 +381,7 @@ export default function EditProjectClient({ project }: { project: any }) {
                 )}
               </div>
 
-              {watchedProjectType === "Client Project" && (
+              {Number(watchedProjectType) === 2 && (
                 <div>
                   <label className="block text-sm font-medium text-heading mb-1.5">
                     Client Name
@@ -448,7 +449,7 @@ export default function EditProjectClient({ project }: { project: any }) {
           </SectionCard>
 
           {/* Pricing & Inventory (for Apearix Products) */}
-          {watchedProjectType === "Apearix Product" && (
+          {Number(watchedProjectType) === 1 && (
             <SectionCard
               title="Pricing & Inventory"
               subtitle="Optional commercial pricing, SKU, and stock details for Apearix products."
