@@ -8,7 +8,7 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
@@ -141,6 +141,7 @@ export function Navbar() {
   const notifRef = useRef<HTMLDivElement>(null);
 
   const pathname = usePathname();
+  const router = useRouter();
   const { scrollY } = useScroll();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -596,7 +597,10 @@ export function Navbar() {
             </button>
 
             {notificationOpen && (
-              <div className="absolute right-0 mt-3 w-80 sm:w-88 bg-white/95 backdrop-blur-sm border border-gray-100 rounded-2xl shadow-2xl ring-1 ring-black/5 overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right z-50">
+              <div
+                data-lenis-prevent="true"
+                className="absolute right-0 mt-3 w-80 sm:w-88 bg-white/95 backdrop-blur-sm border border-gray-100 rounded-2xl shadow-2xl ring-1 ring-black/5 overflow-hidden animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200 origin-top-right z-50"
+              >
                 <div className="px-4 py-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-semibold text-gray-900">
@@ -621,7 +625,10 @@ export function Navbar() {
                   )}
                 </div>
 
-                <div className="max-h-87.5 overflow-y-auto divide-y divide-gray-50">
+                <div
+                  data-lenis-prevent="true"
+                  className="max-h-87.5 overflow-y-auto overscroll-contain divide-y divide-gray-50"
+                >
                   {notifications.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
                       <div className="bg-gray-50 p-4 rounded-full mb-3">
@@ -638,12 +645,22 @@ export function Navbar() {
                     notifications.slice(0, 5).map((notif) => (
                       <div
                         key={notif.id}
-                        onClick={async () => {
+                        onClick={() => {
                           if (!notif.read) {
-                            const updated = await markNotificationAsRead(notif.id);
+                            const updated = markNotificationAsRead(notif.id);
                             setNotifications(updated);
                           }
                           closeDropdowns();
+                          const destination =
+                            notif.targetUrl || notif.cta?.href || "/admin/notifications";
+                          if (
+                            destination.startsWith("http://") ||
+                            destination.startsWith("https://")
+                          ) {
+                            window.open(destination, "_blank", "noopener,noreferrer");
+                          } else {
+                            router.push(destination);
+                          }
                         }}
                         className={`px-3.5 py-3 hover:bg-gray-50 flex items-start gap-3 transition-colors cursor-pointer ${!notif.read ? "bg-primary/2" : ""
                           }`}

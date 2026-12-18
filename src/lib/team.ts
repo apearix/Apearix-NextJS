@@ -6,13 +6,13 @@ export const TEAM_DATA = [
         specialty: "Next.js / Nest.js / APIs",
         image: "/apearix/team/abhishek-fullstack-dev.png"
     },
-    {
-        id: "Team-2",
-        name: "Suradha Raidas",
-        role: "Sales & Marketing Specialist",
-        specialty: "Lead Generation / Brand Strategy",
-        image: "/apearix/team/suradha-marketing-specialist.png"
-    },
+    // {
+    //     id: "Team-2",
+    //     name: "Suradha Raidas",
+    //     role: "Sales & Marketing Specialist",
+    //     specialty: "Lead Generation / Brand Strategy",
+    //     image: "/apearix/team/suradha-marketing-specialist.png"
+    // },
     {
         id: "Team-3",
         name: "Samraddhi Mallah",
